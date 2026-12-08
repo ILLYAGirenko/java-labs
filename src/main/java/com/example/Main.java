@@ -1,24 +1,92 @@
 package com.example;
 
 import java.util.ArrayList;
+import java.util.Scanner;
+
+/**
+ * Console driver with a menu for working with phones.
+ */
 public class Main {
+    private static Scanner sc = new Scanner(System.in);
+    private static ArrayList<Phone> phones = new ArrayList<>();
+
+    /**
+     * Runs the menu loop until the user chooses exit.
+     *
+     * @param args not used
+     */
     public static void main(String[] args) {
-        ArrayList<Phone> phones = new ArrayList<>();
-
-        phones.add(new Phone("Apple", "iPhone 14", 128, 799.99));
-        phones.add(new Phone("Samsung", "Galaxy S23", 256, 849.50));
-        phones.add(new Phone("Xiaomi", "Redmi Note 12", 128, 249.00));
-        phones.add(new Phone("Google", "Pixel 7", 128, 599.00));
-        phones.add(new Phone("OnePlus", "11", 256, 699.99));
-
-        System.out.println("List of phones:");
-        for (int i = 0; i < phones.size(); i++) {
-            System.out.println((i + 1) + ". " + phones.get(i));
+        String choice = "";
+        while (!choice.equals("3")) {
+            printMenu();
+            choice = input("Your choice: ");
+            if (choice.equals("1")) {
+                createPhone();
+            } else if (choice.equals("2")) {
+                printPhones();
+            } else if (!choice.equals("3")) {
+                System.out.println("Error: choose 1, 2 or 3");
+            }
         }
+        System.out.println("Goodbye!");
+    }
 
+    /** Prints the menu. */
+    private static void printMenu() {
         System.out.println();
-        Phone copy = new Phone("Apple", "iPhone 14", 128, 799.99);
-        System.out.println("First phone equals copy: " + phones.get(0).equals(copy));
-        System.out.println("First phone equals second phone: " + phones.get(0).equals(phones.get(1)));
+        System.out.println("1. Create new phone");
+        System.out.println("2. Show all phones");
+        System.out.println("3. Exit");
+    }
+
+    /**
+     * Reads phone data from the keyboard and adds a new phone to the list.
+     * If the data is wrong, prints an error and returns to the menu.
+     */
+    private static void createPhone() {
+        try {
+            String brand = input("Brand: ");
+            String model = input("Model: ");
+            int memory = Integer.parseInt(input("Memory (GB): "));
+            double price = Double.parseDouble(input("Price: "));
+            String color = input("Color: ");
+            int year = Integer.parseInt(input("Year: "));
+
+            phones.add(new Phone(brand, model, memory, price, color, year));
+            System.out.println("Phone added");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: a number was expected");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
+    /** Prints all phones from the list. */
+    private static void printPhones() {
+        if (phones.size() == 0) {
+            System.out.println("The list is empty");
+        } else {
+            for (int i = 0; i < phones.size(); i++) {
+                System.out.println((i + 1) + ". " + phones.get(i));
+            }
+        }
+    }
+
+    /**
+     * Reads a line from the keyboard and asks again while the line is empty.
+     *
+     * @param text text shown to the user
+     * @return the entered non-empty line
+     */
+    private static String input(String text) {
+        String line = "";
+        while (line.isEmpty()) {
+            System.out.print(text);
+            line = sc.nextLine().trim();
+            if (line.isEmpty()) {
+                System.out.println("Error: input must not be empty");
+            }
+        }
+        return line;
     }
 }

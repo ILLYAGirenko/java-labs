@@ -2,69 +2,139 @@ package com.example;
 
 import java.util.Objects;
 
+/**
+ * Represents a mobile phone.
+ */
 public class Phone {
     private String brand;
     private String model;
     private int memory;
     private double price;
+    private String color;
+    private int year;
 
-    public Phone(String brand, String model, int memory, double price) {
-        this.brand = brand;
-        this.model = model;
-        this.memory = memory;
-        this.price = price;
+    /**
+     * Creates a phone and checks all parameters with the setters.
+     *
+     * @param brand  phone brand, must not be empty
+     * @param model  phone model, must not be empty
+     * @param memory memory in GB, must be positive
+     * @param price  price, must be positive
+     * @param color  phone color, must not be empty
+     * @param year   release year, from 2007 to 2030
+     * @throws IllegalArgumentException if any parameter is invalid
+     */
+    public Phone(String brand, String model, int memory, double price, String color, int year) {
+        setBrand(brand);
+        setModel(model);
+        setMemory(memory);
+        setPrice(price);
+        setColor(color);
+        setYear(year);
     }
 
+    /** Returns the brand. */
     public String getBrand() {
         return brand;
     }
 
+    /** Sets the brand, throws IllegalArgumentException if it is empty. */
     public void setBrand(String brand) {
+        if (brand == null || brand.isEmpty()) {
+            throw new IllegalArgumentException("Brand must not be empty");
+        }
         this.brand = brand;
     }
 
+    /** Returns the model. */
     public String getModel() {
         return model;
     }
 
+    /** Sets the model, throws IllegalArgumentException if it is empty. */
     public void setModel(String model) {
+        if (model == null || model.isEmpty()) {
+            throw new IllegalArgumentException("Model must not be empty");
+        }
         this.model = model;
     }
 
+    /** Returns the memory in GB. */
     public int getMemory() {
         return memory;
     }
 
+    /** Sets the memory, throws IllegalArgumentException if it is not positive. */
     public void setMemory(int memory) {
+        if (memory <= 0) {
+            throw new IllegalArgumentException("Memory must be positive");
+        }
         this.memory = memory;
     }
 
+    /** Returns the price. */
     public double getPrice() {
         return price;
     }
 
+    /** Sets the price, throws IllegalArgumentException if it is not positive. */
     public void setPrice(double price) {
+        if (price <= 0) {
+            throw new IllegalArgumentException("Price must be positive");
+        }
         this.price = price;
     }
 
-    @Override
-    public String toString() {
-        return "Phone{brand='" + brand + "', model='" + model + "', memory=" + memory + "GB, price=" + price + "}";
+    /** Returns the color. */
+    public String getColor() {
+        return color;
     }
 
+    /** Sets the color, throws IllegalArgumentException if it is empty. */
+    public void setColor(String color) {
+        if (color == null || color.isEmpty()) {
+            throw new IllegalArgumentException("Color must not be empty");
+        }
+        this.color = color;
+    }
+
+    /** Returns the release year. */
+    public int getYear() {
+        return year;
+    }
+
+    /** Sets the year, throws IllegalArgumentException if it is not between 2007 and 2030. */
+    public void setYear(int year) {
+        if (year < 2007 || year > 2030) {
+            throw new IllegalArgumentException("Year must be between 2007 and 2030");
+        }
+        this.year = year;
+    }
+
+    /** Returns a string with all fields of the phone. */
+    @Override
+    public String toString() {
+        return "Phone{brand='" + brand + "', model='" + model + "', memory=" + memory + "GB, price=" + price
+                + ", color='" + color + "', year=" + year + "}";
+    }
+
+    /** Compares two phones by all fields. */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Phone phone = (Phone) o;
         return memory == phone.memory
+                && year == phone.year
                 && Double.compare(phone.price, price) == 0
                 && Objects.equals(brand, phone.brand)
-                && Objects.equals(model, phone.model);
+                && Objects.equals(model, phone.model)
+                && Objects.equals(color, phone.color);
     }
 
+    /** Returns a hash code based on all fields. */
     @Override
     public int hashCode() {
-        return Objects.hash(brand, model, memory, price);
+        return Objects.hash(brand, model, memory, price, color, year);
     }
 }
