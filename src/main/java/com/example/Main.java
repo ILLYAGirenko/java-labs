@@ -49,7 +49,7 @@ public class Main {
             String model = input("Model: ");
             int memory = Integer.parseInt(input("Memory (GB): "));
             double price = Double.parseDouble(input("Price: "));
-            String color = input("Color: ");
+            Color color = inputColor();
             int year = Integer.parseInt(input("Year: "));
 
             phones.add(new Phone(brand, model, memory, price, color, year));
@@ -59,6 +59,23 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
+
+    /**
+     * Shows the list of colors and reads the chosen number.
+     *
+     * @return chosen color
+     */
+    private static Color inputColor() {
+        Color[] colors = Color.values();
+        for (int i = 0; i < colors.length; i++) {
+            System.out.println((i + 1) + " - " + colors[i]);
+        }
+        int n = Integer.parseInt(input("Color number: "));
+        if (n < 1 || n > colors.length) {
+            throw new IllegalArgumentException("Color number is out of range");
+        }
+        return colors[n - 1];
     }
 
     /** Prints all phones from the list. */

@@ -11,7 +11,7 @@ public class Phone {
     private String model;
     private int memory;
     private double price;
-    private String color;
+    private Color color;
     private int year;
 
     /**
@@ -21,11 +21,11 @@ public class Phone {
      * @param model  phone model, must not be empty
      * @param memory memory in GB, must be positive
      * @param price  price, must be positive
-     * @param color  phone color, must not be empty
+     * @param color  phone color, must not be null
      * @param year   release year, from 2007 to 2030
      * @throws IllegalArgumentException if any parameter is invalid
      */
-    public Phone(String brand, String model, int memory, double price, String color, int year) {
+    public Phone(String brand, String model, int memory, double price, Color color, int year) {
         setBrand(brand);
         setModel(model);
         setMemory(memory);
@@ -112,14 +112,14 @@ public class Phone {
     }
 
     /** Returns the color. */
-    public String getColor() {
+    public Color getColor() {
         return color;
     }
 
-    /** Sets the color, throws IllegalArgumentException if it is empty. */
-    public void setColor(String color) {
-        if (color == null || color.isEmpty()) {
-            throw new IllegalArgumentException("Color must not be empty");
+    /** Sets the color, throws IllegalArgumentException if it is null. */
+    public void setColor(Color color) {
+        if (color == null) {
+            throw new IllegalArgumentException("Color must not be null");
         }
         this.color = color;
     }
