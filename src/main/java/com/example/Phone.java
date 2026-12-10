@@ -33,6 +33,24 @@ public class Phone {
         setYear(year);
     }
 
+    /**
+     * Creates a copy of another phone.
+     *
+     * @param other phone to copy, must not be null
+     * @throws IllegalArgumentException if other is null
+     */
+    public Phone(Phone other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Phone to copy must not be null");
+        }
+        setBrand(other.brand);
+        setModel(other.model);
+        setMemory(other.memory);
+        setPrice(other.price);
+        setColor(other.color);
+        setYear(other.year);
+    }
+
     /** Returns the brand. */
     public String getBrand() {
         return brand;
