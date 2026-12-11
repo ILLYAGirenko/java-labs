@@ -55,6 +55,12 @@ public class SmartPhone extends Phone {
         return new SmartPhone(this);
     }
 
+    /** Returns a string with the type and all fields of the smartphone. */
+    @Override
+    public String toString() {
+        return "SmartPhone: " + super.toString() + ", os='" + os + "'";
+    }
+
     /** Compares two smartphones by all fields. */
     @Override
     public boolean equals(Object o) {

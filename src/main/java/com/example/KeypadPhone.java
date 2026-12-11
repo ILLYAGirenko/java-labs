@@ -56,6 +56,12 @@ public class KeypadPhone extends Phone {
         return new KeypadPhone(this);
     }
 
+    /** Returns a string with the type and all fields of the keypad phone. */
+    @Override
+    public String toString() {
+        return "KeypadPhone: " + super.toString() + ", buttons=" + buttonCount;
+    }
+
     /** Compares two keypad phones by all fields. */
     @Override
     public boolean equals(Object o) {
