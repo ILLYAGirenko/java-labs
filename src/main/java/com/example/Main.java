@@ -1,13 +1,14 @@
 package com.example;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * Console driver with a menu for working with a phone store.
+ * Console driver with a menu for working with phones.
  */
 public class Main {
     private static Scanner sc = new Scanner(System.in);
-    private static PhoneStore store = new PhoneStore("Tech Shop");
+    private static ArrayList<Phone> phones = new ArrayList<>();
 
     /**
      * Prints the header and runs the menu loop until the user chooses exit.
@@ -45,7 +46,6 @@ public class Main {
     /** Prints the menu. */
     private static void printMenu() {
         System.out.println();
-        System.out.println("Store: " + store.getName());
         System.out.println("1. Create new phone");
         System.out.println("2. Show all phones");
         System.out.println("3. Copy phone");
@@ -64,8 +64,7 @@ public class Main {
             double price = Double.parseDouble(input("Price: "));
             Color color = inputColor();
             int year = Integer.parseInt(input("Year: "));
-
-            store.addPhone(new Phone(brand, model, memory, price, color, year));
+            phones.add(new Phone(brand, model, memory, price, color, year));
             System.out.println("Phone added");
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -78,15 +77,17 @@ public class Main {
      * Asks for a phone number, makes a copy of this phone and adds it to the store.
      */
     private static void copyPhone() {
-        if (store.getSize() == 0) {
-            System.out.println("The store is empty");
+        if (phones.isEmpty()) {
+            System.out.println("The list is empty");
             return;
         }
         printPhones();
         try {
             int number = Integer.parseInt(input("Number of the phone to copy: "));
-            Phone copy = new Phone(store.getPhone(number - 1));
-            store.addPhone(copy);
+            if (number < 1 || number > phones.size()) {
+                throw new IllegalArgumentException("Phone number is out of range");
+            }
+            phones.add(new Phone(phones.get(number - 1)));
             System.out.println("Copy added");
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -95,13 +96,13 @@ public class Main {
         }
     }
 
-    /** Prints all phones from the store. */
+    /** Prints all phones from the list. */
     private static void printPhones() {
-        if (store.getSize() == 0) {
-            System.out.println("The store is empty");
+        if (phones.isEmpty()) {
+            System.out.println("The list is empty");
         } else {
-            for (int i = 0; i < store.getSize(); i++) {
-                System.out.println((i + 1) + ". " + store.getPhone(i));
+            for (int i = 0; i < phones.size(); i++) {
+                System.out.println((i + 1) + ". " + phones.get(i));
             }
         }
     }
