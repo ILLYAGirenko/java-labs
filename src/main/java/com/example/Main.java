@@ -18,17 +18,17 @@ public class Main {
     public static void main(String[] args) {
         printHeader();
         String choice = "";
-        while (!choice.equals("4")) {
+        while (!choice.equals("6")) {
             printMenu();
             choice = input("Your choice: ");
-            if (choice.equals("1")) {
-                createPhone();
-            } else if (choice.equals("2")) {
+            if (choice.equals("1") || choice.equals("2") || choice.equals("3")) {
+                createPhone(choice);
+            } else if (choice.equals("4")) {
                 printPhones();
-            } else if (choice.equals("3")) {
+            } else if (choice.equals("5")) {
                 copyPhone();
-            } else if (!choice.equals("4")) {
-                System.out.println("Error: choose a number from 1 to 4");
+            } else if (!choice.equals("6")) {
+                System.out.println("Error: choose a number from 1 to 6");
             }
         }
         System.out.println("Goodbye!");
@@ -37,8 +37,8 @@ public class Main {
     /** Prints the program header. */
     private static void printHeader() {
         System.out.println("=================================");
-        System.out.println(" Phone Store Manager");
-        System.out.println(" Practical work 6");
+        System.out.println(" Phone Manager");
+        System.out.println(" Practical work 7");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -47,16 +47,20 @@ public class Main {
     private static void printMenu() {
         System.out.println();
         System.out.println("1. Create new phone");
-        System.out.println("2. Show all phones");
-        System.out.println("3. Copy phone");
-        System.out.println("4. Exit");
+        System.out.println("2. Create new smartphone");
+        System.out.println("3. Create new keypad phone");
+        System.out.println("4. Show all phones");
+        System.out.println("5. Copy phone");
+        System.out.println("6. Exit");
     }
 
     /**
-     * Reads phone data from the keyboard and adds a new phone to the store.
+     * Reads data from the keyboard and adds a new object to the list.
      * If the data is wrong, prints an error and returns to the menu.
+     *
+     * @param choice menu item: 1 - phone, 2 - smartphone, 3 - keypad phone
      */
-    private static void createPhone() {
+    private static void createPhone(String choice) {
         try {
             String brand = input("Brand: ");
             String model = input("Model: ");
@@ -64,7 +68,16 @@ public class Main {
             double price = Double.parseDouble(input("Price: "));
             Color color = inputColor();
             int year = Integer.parseInt(input("Year: "));
-            phones.add(new Phone(brand, model, memory, price, color, year));
+
+            if (choice.equals("2")) {
+                String os = input("Operating system: ");
+                phones.add(new SmartPhone(brand, model, memory, price, color, year, os));
+            } else if (choice.equals("3")) {
+                int buttonCount = Integer.parseInt(input("Number of buttons: "));
+                phones.add(new KeypadPhone(brand, model, memory, price, color, year, buttonCount));
+            } else {
+                phones.add(new Phone(brand, model, memory, price, color, year));
+            }
             System.out.println("Phone added");
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -74,7 +87,7 @@ public class Main {
     }
 
     /**
-     * Asks for a phone number, makes a copy of this phone and adds it to the store.
+     * Asks for a phone number, makes a copy of this phone and adds it to the list.
      */
     private static void copyPhone() {
         if (phones.isEmpty()) {
@@ -87,7 +100,7 @@ public class Main {
             if (number < 1 || number > phones.size()) {
                 throw new IllegalArgumentException("Phone number is out of range");
             }
-            phones.add(new Phone(phones.get(number - 1)));
+            phones.add(phones.get(number - 1).copy());
             System.out.println("Copy added");
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -96,13 +109,15 @@ public class Main {
         }
     }
 
-    /** Prints all phones from the list. */
+    /** Prints all phones from the list using the base type. */
     private static void printPhones() {
         if (phones.isEmpty()) {
             System.out.println("The list is empty");
         } else {
-            for (int i = 0; i < phones.size(); i++) {
-                System.out.println((i + 1) + ". " + phones.get(i));
+            int number = 1;
+            for (Phone phone : phones) {
+                System.out.println(number + ". " + phone);
+                number++;
             }
         }
     }
