@@ -129,6 +129,11 @@ public class Phone {
         this.year = year;
     }
 
+    /** Returns a copy of this phone. */
+    public Phone copy() {
+        return new Phone(this);
+    }
+
     /** Returns a string with all fields of the phone. */
     @Override
     public String toString() {
