@@ -17,7 +17,7 @@ public class Main {
     public static void main(String[] args) {
         printHeader();
         String choice = "";
-        while (!choice.equals("5")) {
+        while (!choice.equals("4")) {
             printMenu();
             choice = input("Your choice: ");
             if (choice.equals("1")) {
@@ -26,10 +26,8 @@ public class Main {
                 printPhones();
             } else if (choice.equals("3")) {
                 copyPhone();
-            } else if (choice.equals("4")) {
-                System.out.println("Phones created: " + Phone.getCount());
-            } else if (!choice.equals("5")) {
-                System.out.println("Error: choose a number from 1 to 5");
+            } else if (!choice.equals("4")) {
+                System.out.println("Error: choose a number from 1 to 4");
             }
         }
         System.out.println("Goodbye!");
@@ -51,8 +49,7 @@ public class Main {
         System.out.println("1. Create new phone");
         System.out.println("2. Show all phones");
         System.out.println("3. Copy phone");
-        System.out.println("4. Show number of created phones");
-        System.out.println("5. Exit");
+        System.out.println("4. Exit");
     }
 
     /**

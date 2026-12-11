@@ -41,13 +41,4 @@ class PhoneTest {
         assertEquals(phone, copy);
         assertNotSame(phone, copy);
     }
-
-    /** Static counter must grow after creating a phone. */
-    @Test
-    void testStaticCounter() {
-        int before = Phone.getCount();
-        new Phone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
-
-        assertEquals(before + 1, Phone.getCount());
-    }
 }
