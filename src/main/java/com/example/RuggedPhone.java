@@ -57,6 +57,12 @@ public class RuggedPhone extends KeypadPhone {
         return new RuggedPhone(this);
     }
 
+    /** Returns a string with the type and all fields of the rugged phone. */
+    @Override
+    public String toString() {
+        return "RuggedPhone: " + super.toString() + ", ipRating='" + ipRating + "'";
+    }
+
     /** Compares two rugged phones by all fields. */
     @Override
     public boolean equals(Object o) {

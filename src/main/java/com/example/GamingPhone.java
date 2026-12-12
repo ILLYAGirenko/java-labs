@@ -57,6 +57,12 @@ public class GamingPhone extends SmartPhone {
         return new GamingPhone(this);
     }
 
+    /** Returns a string with the type and all fields of the gaming phone. */
+    @Override
+    public String toString() {
+        return "GamingPhone: " + super.toString() + ", refreshRate=" + refreshRate + "Hz";
+    }
+
     /** Compares two gaming phones by all fields. */
     @Override
     public boolean equals(Object o) {
