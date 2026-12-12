@@ -6,7 +6,6 @@ import java.util.Objects;
  * Represents a mobile phone.
  */
 public class Phone {
-    private static int count = 0;
     private String brand;
     private String model;
     private int memory;
@@ -32,7 +31,6 @@ public class Phone {
         setPrice(price);
         setColor(color);
         setYear(year);
-        count++;
     }
 
     /**
@@ -51,12 +49,6 @@ public class Phone {
         setPrice(other.price);
         setColor(other.color);
         setYear(other.year);
-        count++;
-    }
-
-    /** Returns the number of phones created so far. */
-    public static int getCount() {
-        return count;
     }
 
     /** Returns the brand. */
@@ -135,6 +127,11 @@ public class Phone {
             throw new IllegalArgumentException("Year must be between 2007 and 2030");
         }
         this.year = year;
+    }
+
+    /** Returns a copy of this phone. */
+    public Phone copy() {
+        return new Phone(this);
     }
 
     /** Returns a string with all fields of the phone. */
