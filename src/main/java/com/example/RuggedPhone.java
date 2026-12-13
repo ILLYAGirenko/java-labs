@@ -57,6 +57,12 @@ public class RuggedPhone extends KeypadPhone {
         return new RuggedPhone(this);
     }
 
+    /** Returns a line with the type and all fields for the file. */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + ";" + ipRating;
+    }
+
     /** Returns a string with the type and all fields of the rugged phone. */
     @Override
     public String toString() {

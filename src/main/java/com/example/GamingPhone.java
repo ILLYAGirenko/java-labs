@@ -57,6 +57,12 @@ public class GamingPhone extends SmartPhone {
         return new GamingPhone(this);
     }
 
+    /** Returns a line with the type and all fields for the file. */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + ";" + refreshRate;
+    }
+
     /** Returns a string with the type and all fields of the gaming phone. */
     @Override
     public String toString() {

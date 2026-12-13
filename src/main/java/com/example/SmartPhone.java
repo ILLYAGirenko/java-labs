@@ -55,6 +55,12 @@ public class SmartPhone extends Phone {
         return new SmartPhone(this);
     }
 
+    /** Returns a line with the type and all fields for the file. */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + ";" + os;
+    }
+
     /** Returns a string with the type and all fields of the smartphone. */
     @Override
     public String toString() {

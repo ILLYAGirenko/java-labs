@@ -129,6 +129,12 @@ public class Phone {
         this.year = year;
     }
 
+    /** Returns a line with the type and all fields for the file. */
+    public String toFileString() {
+        return getClass().getSimpleName() + ";" + brand + ";" + model + ";" + memory + ";" + price
+                + ";" + color + ";" + year;
+    }
+
     /** Returns a copy of this phone. */
     public Phone copy() {
         return new Phone(this);

@@ -56,6 +56,12 @@ public class KeypadPhone extends Phone {
         return new KeypadPhone(this);
     }
 
+    /** Returns a line with the type and all fields for the file. */
+    @Override
+    public String toFileString() {
+        return super.toFileString() + ";" + buttonCount;
+    }
+
     /** Returns a string with the type and all fields of the keypad phone. */
     @Override
     public String toString() {
