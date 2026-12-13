@@ -59,16 +59,36 @@ public class Main {
     /** Prints the search menu. */
     private static void printSearchMenu() {
         System.out.println();
+        System.out.println("1. Search by brand");
         System.out.println("0. Back to main menu");
     }
 
-    /** Asks for the search criterion. */
+    /** Asks for the search criterion and shows the result. */
     private static void searchPhones() {
         printSearchMenu();
         String choice = input("Search by: ");
-        if (!choice.equals("0")) {
-            System.out.println("Error: choose 0");
+        if (choice.equals("1")) {
+            printResults(findByBrand(phones, input("Brand: ")));
+        } else if (!choice.equals("0")) {
+            System.out.println("Error: choose a number from 0 to 1");
         }
+    }
+
+    /**
+     * Finds phones with the given brand, letter case is ignored.
+     *
+     * @param list  phones to search in
+     * @param brand brand to find
+     * @return new list with found phones, empty if there are none
+     */
+    static ArrayList<Phone> findByBrand(ArrayList<Phone> list, String brand) {
+        ArrayList<Phone> found = new ArrayList<>();
+        for (Phone phone : list) {
+            if (phone.getBrand().equalsIgnoreCase(brand)) {
+                found.add(phone);
+            }
+        }
+        return found;
     }
 
     /** Prints the menu with phone types. */
@@ -145,11 +165,26 @@ public class Main {
         if (phones.isEmpty()) {
             System.out.println("The list is empty");
         } else {
-            int number = 1;
-            for (Phone phone : phones) {
-                System.out.println(number + ". " + phone);
-                number++;
-            }
+            printList(phones);
+        }
+    }
+
+    /** Prints the search result. */
+    private static void printResults(ArrayList<Phone> found) {
+        if (found.isEmpty()) {
+            System.out.println("No phones found");
+        } else {
+            System.out.println("Phones found: " + found.size());
+            printList(found);
+        }
+    }
+
+    /** Prints numbered phones. */
+    private static void printList(ArrayList<Phone> list) {
+        int number = 1;
+        for (Phone phone : list) {
+            System.out.println(number + ". " + phone);
+            number++;
         }
     }
 
