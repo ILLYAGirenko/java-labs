@@ -61,6 +61,7 @@ public class Main {
         System.out.println();
         System.out.println("1. Search by brand");
         System.out.println("2. Search by price range");
+        System.out.println("3. Search by color");
         System.out.println("0. Back to main menu");
     }
 
@@ -75,8 +76,10 @@ public class Main {
                 double min = Double.parseDouble(input("Min price: "));
                 double max = Double.parseDouble(input("Max price: "));
                 printResults(findByPriceRange(phones, min, max));
+            } else if (choice.equals("3")) {
+                printResults(findByColor(phones, inputColor()));
             } else if (!choice.equals("0")) {
-                System.out.println("Error: choose a number from 0 to 2");
+                System.out.println("Error: choose a number from 0 to 3");
             }
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -118,6 +121,23 @@ public class Main {
         ArrayList<Phone> found = new ArrayList<>();
         for (Phone phone : list) {
             if (phone.getPrice() >= min && phone.getPrice() <= max) {
+                found.add(phone);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds phones with the given color.
+     *
+     * @param list  phones to search in
+     * @param color color to find
+     * @return new list with found phones, empty if there are none
+     */
+    static ArrayList<Phone> findByColor(ArrayList<Phone> list, Color color) {
+        ArrayList<Phone> found = new ArrayList<>();
+        for (Phone phone : list) {
+            if (phone.getColor() == color) {
                 found.add(phone);
             }
         }
