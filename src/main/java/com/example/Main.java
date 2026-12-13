@@ -9,14 +9,17 @@ import java.util.Scanner;
 public class Main {
     private static Scanner sc = new Scanner(System.in);
     private static ArrayList<Phone> phones = new ArrayList<>();
+    private static final String FILE_NAME = "input.txt";
 
     /**
-     * Prints the header and runs the menu loop until the user chooses exit.
+     * Prints the header, loads phones from the file, runs the menu loop
+     * and saves phones to the file when the user chooses exit.
      *
      * @param args not used
      */
     public static void main(String[] args) {
         printHeader();
+        phones = PhoneFileManager.load(FILE_NAME);
         String choice = "";
         while (!choice.equals("3")) {
             printMenu();
@@ -29,6 +32,7 @@ public class Main {
                 System.out.println("Error: choose a number from 1 to 3");
             }
         }
+        PhoneFileManager.save(phones, FILE_NAME);
         System.out.println("Goodbye!");
     }
 
@@ -36,7 +40,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 8");
+        System.out.println(" Practical work 9");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -149,10 +153,11 @@ public class Main {
     }
 
     /**
-     * Reads a line from the keyboard and asks again while the line is empty.
+     * Reads a line from the keyboard and asks again while the line is empty
+     * or contains a semicolon.
      *
      * @param text text shown to the user
-     * @return the entered non-empty line
+     * @return the entered correct line
      */
     private static String input(String text) {
         String line = "";
@@ -161,6 +166,9 @@ public class Main {
             line = sc.nextLine().trim();
             if (line.isEmpty()) {
                 System.out.println("Error: input must not be empty");
+            } else if (line.contains(";")) {
+                System.out.println("Error: character ';' is not allowed");
+                line = "";
             }
         }
         return line;
