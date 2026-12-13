@@ -60,6 +60,7 @@ public class Main {
     private static void printSearchMenu() {
         System.out.println();
         System.out.println("1. Search by brand");
+        System.out.println("2. Search by price range");
         System.out.println("0. Back to main menu");
     }
 
@@ -67,10 +68,20 @@ public class Main {
     private static void searchPhones() {
         printSearchMenu();
         String choice = input("Search by: ");
-        if (choice.equals("1")) {
-            printResults(findByBrand(phones, input("Brand: ")));
-        } else if (!choice.equals("0")) {
-            System.out.println("Error: choose a number from 0 to 1");
+        try {
+            if (choice.equals("1")) {
+                printResults(findByBrand(phones, input("Brand: ")));
+            } else if (choice.equals("2")) {
+                double min = Double.parseDouble(input("Min price: "));
+                double max = Double.parseDouble(input("Max price: "));
+                printResults(findByPriceRange(phones, min, max));
+            } else if (!choice.equals("0")) {
+                System.out.println("Error: choose a number from 0 to 2");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Error: a number was expected");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
         }
     }
 
@@ -85,6 +96,28 @@ public class Main {
         ArrayList<Phone> found = new ArrayList<>();
         for (Phone phone : list) {
             if (phone.getBrand().equalsIgnoreCase(brand)) {
+                found.add(phone);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds phones with a price from min to max inclusive.
+     *
+     * @param list phones to search in
+     * @param min  minimum price
+     * @param max  maximum price
+     * @return new list with found phones, empty if there are none
+     * @throws IllegalArgumentException if min is negative or greater than max
+     */
+    static ArrayList<Phone> findByPriceRange(ArrayList<Phone> list, double min, double max) {
+        if (min < 0 || min > max) {
+            throw new IllegalArgumentException("Wrong price range");
+        }
+        ArrayList<Phone> found = new ArrayList<>();
+        for (Phone phone : list) {
+            if (phone.getPrice() >= min && phone.getPrice() <= max) {
                 found.add(phone);
             }
         }
