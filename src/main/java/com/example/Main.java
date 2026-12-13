@@ -21,15 +21,17 @@ public class Main {
         printHeader();
         phones = PhoneFileManager.load(FILE_NAME);
         String choice = "";
-        while (!choice.equals("3")) {
+        while (!choice.equals("4")) {
             printMenu();
             choice = input("Your choice: ");
             if (choice.equals("1")) {
-                createPhone();
+                searchPhones();
             } else if (choice.equals("2")) {
+                createPhone();
+            } else if (choice.equals("3")) {
                 printPhones();
-            } else if (!choice.equals("3")) {
-                System.out.println("Error: choose a number from 1 to 3");
+            } else if (!choice.equals("4")) {
+                System.out.println("Error: choose a number from 1 to 4");
             }
         }
         PhoneFileManager.save(phones, FILE_NAME);
@@ -40,7 +42,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 9");
+        System.out.println(" Practical work 10");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -48,9 +50,25 @@ public class Main {
     /** Prints the main menu. */
     private static void printMenu() {
         System.out.println();
-        System.out.println("1. Create new phone");
-        System.out.println("2. Show all phones");
-        System.out.println("3. Exit");
+        System.out.println("1. Search phone");
+        System.out.println("2. Create new phone");
+        System.out.println("3. Show all phones");
+        System.out.println("4. Exit");
+    }
+
+    /** Prints the search menu. */
+    private static void printSearchMenu() {
+        System.out.println();
+        System.out.println("0. Back to main menu");
+    }
+
+    /** Asks for the search criterion. */
+    private static void searchPhones() {
+        printSearchMenu();
+        String choice = input("Search by: ");
+        if (!choice.equals("0")) {
+            System.out.println("Error: choose 0");
+        }
     }
 
     /** Prints the menu with phone types. */
