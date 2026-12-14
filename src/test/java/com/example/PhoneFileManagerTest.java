@@ -6,7 +6,6 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,46 +18,50 @@ class PhoneFileManagerTest {
     @TempDir
     Path tempDir;
 
-    /** Phones of all types must be the same after saving and loading. */
+    /** Phones of all types and quantities must be the same after saving and loading. */
     @Test
     void testSaveAndLoad() {
-        ArrayList<Phone> phones = new ArrayList<>();
-        phones.add(new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023));
-        phones.add(new SmartPhone("Apple", "iPhone 14", 128, 799.99, Color.WHITE, 2022, "iOS"));
-        phones.add(new KeypadPhone("Nokia", "105", 4, 25.0, Color.BLUE, 2019, 17));
-        phones.add(new GamingPhone("Asus", "ROG 8", 256, 1099.0, Color.BLACK, 2024, "Android", 165));
-        phones.add(new RuggedPhone("Cat", "B40", 8, 150.0, Color.GREEN, 2022, 30, "IP68"));
+        Store store = new Store("Test store");
+        store.addNewPhone(new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 1);
+        store.addNewPhone(new SmartPhone("Apple", "iPhone 14", 128, 799.99, Color.WHITE, 2022, "iOS"), 2);
+        store.addNewPhone(new KeypadPhone("Nokia", "105", 4, 25.0, Color.BLUE, 2019, 17), 3);
+        store.addNewPhone(new GamingPhone("Asus", "ROG 8", 256, 1099.0, Color.BLACK, 2024, "Android", 165), 4);
+        store.addNewPhone(new RuggedPhone("Cat", "B40", 8, 150.0, Color.GREEN, 2022, 30, "IP68"), 5);
         String fileName = tempDir.resolve("phones.txt").toString();
 
-        PhoneFileManager.save(phones, fileName);
-        ArrayList<Phone> loaded = PhoneFileManager.load(fileName);
+        PhoneFileManager.save(store, fileName);
+        Store loaded = new Store("Loaded store");
+        PhoneFileManager.load(loaded, fileName);
 
-        assertEquals(phones, loaded);
+        assertEquals(store.getItems().toString(), loaded.getItems().toString());
     }
 
     /** Wrong lines must be skipped and the correct line must be loaded. */
     @Test
     void testLoadBadLines() throws IOException {
         Path file = tempDir.resolve("bad.txt");
-        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023\n"
+        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;5\n"
                 + "bad line\n"
-                + "Tablet;a;b;1;1.0;BLACK;2020\n"
+                + "Tablet;a;b;1;1.0;BLACK;2020;5\n"
                 + "Phone;Samsung\n"
-                + "Phone;Samsung;A05;abc;120.0;BLACK;2023\n"
-                + "Phone;;A05;64;120.0;BLACK;2023\n"
-                + "Phone;Samsung;A05;64;120.0;PINK;2023\n"
-                + "Phone;Samsung;A05;64;120.0;BLACK;1990\n");
+                + "Phone;Samsung;A05;abc;120.0;BLACK;2023;5\n"
+                + "Phone;;A05;64;120.0;BLACK;2023;5\n"
+                + "Phone;Samsung;A05;64;120.0;PINK;2023;5\n"
+                + "Phone;Samsung;A05;64;120.0;BLACK;1990;5\n");
+        Store store = new Store("Test store");
 
-        ArrayList<Phone> loaded = PhoneFileManager.load(file.toString());
+        PhoneFileManager.load(store, file.toString());
 
-        assertEquals(1, loaded.size());
+        assertEquals(1, store.getItems().size());
     }
 
-    /** Missing file must give an empty list. */
+    /** Missing file must give an empty store. */
     @Test
     void testLoadMissingFile() {
-        ArrayList<Phone> loaded = PhoneFileManager.load(tempDir.resolve("none.txt").toString());
+        Store store = new Store("Test store");
 
-        assertTrue(loaded.isEmpty());
+        PhoneFileManager.load(store, tempDir.resolve("none.txt").toString());
+
+        assertTrue(store.getItems().isEmpty());
     }
 }

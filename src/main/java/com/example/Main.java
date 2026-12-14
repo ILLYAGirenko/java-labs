@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
- * Console driver with a menu for working with phones.
+ * Console driver with a menu for working with the phone store.
  */
 public class Main {
     private static Scanner sc = new Scanner(System.in);
-    private static ArrayList<Phone> phones = new ArrayList<>();
+    private static Store store = new Store("Phone Store");
     private static final String FILE_NAME = "input.txt";
 
     /**
@@ -19,7 +19,7 @@ public class Main {
      */
     public static void main(String[] args) {
         printHeader();
-        phones = PhoneFileManager.load(FILE_NAME);
+        PhoneFileManager.load(store, FILE_NAME);
         String choice = "";
         while (!choice.equals("4")) {
             printMenu();
@@ -34,7 +34,7 @@ public class Main {
                 System.out.println("Error: choose a number from 1 to 4");
             }
         }
-        PhoneFileManager.save(phones, FILE_NAME);
+        PhoneFileManager.save(store, FILE_NAME);
         System.out.println("Goodbye!");
     }
 
@@ -42,7 +42,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 10");
+        System.out.println(" Practical work 11");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -71,13 +71,13 @@ public class Main {
         String choice = input("Search by: ");
         try {
             if (choice.equals("1")) {
-                printResults(findByBrand(phones, input("Brand: ")));
+                printResults(store.findByBrand(input("Brand: ")));
             } else if (choice.equals("2")) {
                 double min = Double.parseDouble(input("Min price: "));
                 double max = Double.parseDouble(input("Max price: "));
-                printResults(findByPriceRange(phones, min, max));
+                printResults(store.findByPriceRange(min, max));
             } else if (choice.equals("3")) {
-                printResults(findByColor(phones, inputColor()));
+                printResults(store.findByColor(inputColor()));
             } else if (!choice.equals("0")) {
                 System.out.println("Error: choose a number from 0 to 3");
             }
@@ -86,62 +86,6 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
-    }
-
-    /**
-     * Finds phones with the given brand, letter case is ignored.
-     *
-     * @param list  phones to search in
-     * @param brand brand to find
-     * @return new list with found phones, empty if there are none
-     */
-    static ArrayList<Phone> findByBrand(ArrayList<Phone> list, String brand) {
-        ArrayList<Phone> found = new ArrayList<>();
-        for (Phone phone : list) {
-            if (phone.getBrand().equalsIgnoreCase(brand)) {
-                found.add(phone);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Finds phones with a price from min to max inclusive.
-     *
-     * @param list phones to search in
-     * @param min  minimum price
-     * @param max  maximum price
-     * @return new list with found phones, empty if there are none
-     * @throws IllegalArgumentException if min is negative or greater than max
-     */
-    static ArrayList<Phone> findByPriceRange(ArrayList<Phone> list, double min, double max) {
-        if (min < 0 || min > max) {
-            throw new IllegalArgumentException("Wrong price range");
-        }
-        ArrayList<Phone> found = new ArrayList<>();
-        for (Phone phone : list) {
-            if (phone.getPrice() >= min && phone.getPrice() <= max) {
-                found.add(phone);
-            }
-        }
-        return found;
-    }
-
-    /**
-     * Finds phones with the given color.
-     *
-     * @param list  phones to search in
-     * @param color color to find
-     * @return new list with found phones, empty if there are none
-     */
-    static ArrayList<Phone> findByColor(ArrayList<Phone> list, Color color) {
-        ArrayList<Phone> found = new ArrayList<>();
-        for (Phone phone : list) {
-            if (phone.getColor() == color) {
-                found.add(phone);
-            }
-        }
-        return found;
     }
 
     /** Prints the menu with phone types. */
@@ -173,7 +117,7 @@ public class Main {
     }
 
     /**
-     * Reads data from the keyboard and adds a new object to the list.
+     * Reads data from the keyboard and adds the phone to the store.
      * If the data is wrong, prints an error and returns to the menu.
      *
      * @param type menu item: 1 - phone, 2 - smartphone, 3 - keypad phone,
@@ -188,24 +132,31 @@ public class Main {
             Color color = inputColor();
             int year = Integer.parseInt(input("Year: "));
 
+            Phone phone;
             if (type.equals("2")) {
                 String os = input("Operating system: ");
-                phones.add(new SmartPhone(brand, model, memory, price, color, year, os));
+                phone = new SmartPhone(brand, model, memory, price, color, year, os);
             } else if (type.equals("3")) {
                 int buttonCount = Integer.parseInt(input("Number of buttons: "));
-                phones.add(new KeypadPhone(brand, model, memory, price, color, year, buttonCount));
+                phone = new KeypadPhone(brand, model, memory, price, color, year, buttonCount);
             } else if (type.equals("4")) {
                 String os = input("Operating system: ");
                 int refreshRate = Integer.parseInt(input("Refresh rate (Hz): "));
-                phones.add(new GamingPhone(brand, model, memory, price, color, year, os, refreshRate));
+                phone = new GamingPhone(brand, model, memory, price, color, year, os, refreshRate);
             } else if (type.equals("5")) {
                 int buttonCount = Integer.parseInt(input("Number of buttons: "));
                 String ipRating = input("IP rating: ");
-                phones.add(new RuggedPhone(brand, model, memory, price, color, year, buttonCount, ipRating));
+                phone = new RuggedPhone(brand, model, memory, price, color, year, buttonCount, ipRating);
             } else {
-                phones.add(new Phone(brand, model, memory, price, color, year));
+                phone = new Phone(brand, model, memory, price, color, year);
             }
-            System.out.println("Phone added");
+
+            int quantity = Integer.parseInt(input("Quantity: "));
+            if (store.addNewPhone(phone, quantity)) {
+                System.out.println("Phone added");
+            } else {
+                System.out.println("Phone already exists, quantity updated");
+            }
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
         } catch (IllegalArgumentException e) {
@@ -213,17 +164,19 @@ public class Main {
         }
     }
 
-    /** Prints all phones from the list using the base type. */
+    /** Prints all phones of the store. */
     private static void printPhones() {
-        if (phones.isEmpty()) {
+        ArrayList<StoreItem> items = store.getItems();
+        if (items.isEmpty()) {
             System.out.println("The list is empty");
         } else {
-            printList(phones);
+            System.out.println(store.getName() + ":");
+            printList(items);
         }
     }
 
     /** Prints the search result. */
-    private static void printResults(ArrayList<Phone> found) {
+    private static void printResults(ArrayList<StoreItem> found) {
         if (found.isEmpty()) {
             System.out.println("No phones found");
         } else {
@@ -232,11 +185,11 @@ public class Main {
         }
     }
 
-    /** Prints numbered phones. */
-    private static void printList(ArrayList<Phone> list) {
+    /** Prints numbered store items. */
+    private static void printList(ArrayList<StoreItem> list) {
         int number = 1;
-        for (Phone phone : list) {
-            System.out.println(number + ". " + phone);
+        for (StoreItem item : list) {
+            System.out.println(number + ". " + item);
             number++;
         }
     }
