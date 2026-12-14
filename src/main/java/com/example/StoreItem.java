@@ -3,7 +3,7 @@ package com.example;
 /**
  * A phone in the store together with its quantity.
  */
-public class StoreItem {
+public class StoreItem implements Comparable<StoreItem> {
     private Phone phone;
     private Integer quantity;
 
@@ -38,6 +38,12 @@ public class StoreItem {
             throw new IllegalArgumentException("Quantity must be positive");
         }
         this.quantity = quantity;
+    }
+
+    /** Compares store items by their phones. */
+    @Override
+    public int compareTo(StoreItem other) {
+        return phone.compareTo(other.phone);
     }
 
     /** Returns the phone and its quantity as a string. */
