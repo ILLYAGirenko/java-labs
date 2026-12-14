@@ -73,4 +73,58 @@ public class Store {
         }
         return result;
     }
+
+    /**
+     * Finds phones with the given brand, letter case is ignored.
+     *
+     * @param brand brand to find
+     * @return new list with found items, empty if there are none
+     */
+    public ArrayList<StoreItem> findByBrand(String brand) {
+        ArrayList<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            if (item.getPhone().getBrand().equalsIgnoreCase(brand)) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds phones with a price from min to max inclusive.
+     *
+     * @param min minimum price
+     * @param max maximum price
+     * @return new list with found items, empty if there are none
+     * @throws IllegalArgumentException if min is negative or greater than max
+     */
+    public ArrayList<StoreItem> findByPriceRange(double min, double max) {
+        if (min < 0 || min > max) {
+            throw new IllegalArgumentException("Wrong price range");
+        }
+        ArrayList<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            double price = item.getPhone().getPrice();
+            if (price >= min && price <= max) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Finds phones with the given color.
+     *
+     * @param color color to find
+     * @return new list with found items, empty if there are none
+     */
+    public ArrayList<StoreItem> findByColor(Color color) {
+        ArrayList<StoreItem> found = new ArrayList<>();
+        for (StoreItem item : items) {
+            if (item.getPhone().getColor() == color) {
+                found.add(item);
+            }
+        }
+        return found;
+    }
 }

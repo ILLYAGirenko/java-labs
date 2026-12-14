@@ -52,4 +52,30 @@ class StoreTest {
         assertThrows(IllegalArgumentException.class, () -> store.addNewPhone(phone, -1));
         assertEquals(10, store.getItems().get(0).getQuantity());
     }
+
+    /** Search by brand must ignore letter case. */
+    @Test
+    void testFindByBrand() {
+        ArrayList<StoreItem> found = createStore().findByBrand("apple");
+        assertEquals(1, found.size());
+        assertEquals("Apple", found.get(0).getPhone().getBrand());
+    }
+
+    /** Both price limits must be included. */
+    @Test
+    void testFindByPriceRange() {
+        ArrayList<StoreItem> found = createStore().findByPriceRange(25.0, 120.0);
+
+        assertEquals(2, found.size());
+    }
+
+    /** Search without matches must give an empty list and keep the store. */
+    @Test
+    void testFindNothing() {
+        Store store = createStore();
+
+        ArrayList<StoreItem> found = store.findByColor(Color.RED);
+        assertTrue(found.isEmpty());
+        assertEquals(3, store.getItems().size());
+    }
 }
