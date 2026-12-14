@@ -22,7 +22,7 @@ class PhoneFileManagerTest {
     @Test
     void testSaveAndLoad() {
         Store store = new Store("Test store");
-        store.addNewPhone(new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 1);
+        store.addNewPhone(new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 1);
         store.addNewPhone(new SmartPhone("Apple", "iPhone 14", 128, 799.99, Color.WHITE, 2022, "iOS"), 2);
         store.addNewPhone(new KeypadPhone("Nokia", "105", 4, 25.0, Color.BLUE, 2019, 17), 3);
         store.addNewPhone(new GamingPhone("Asus", "ROG 8", 256, 1099.0, Color.BLACK, 2024, "Android", 165), 4);
@@ -40,14 +40,14 @@ class PhoneFileManagerTest {
     @Test
     void testLoadBadLines() throws IOException {
         Path file = tempDir.resolve("bad.txt");
-        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;5\n"
+        Files.writeString(file, "BasicPhone;Samsung;A05;64;120.0;BLACK;2023;5\n"
                 + "bad line\n"
                 + "Tablet;a;b;1;1.0;BLACK;2020;5\n"
-                + "Phone;Samsung\n"
-                + "Phone;Samsung;A05;abc;120.0;BLACK;2023;5\n"
-                + "Phone;;A05;64;120.0;BLACK;2023;5\n"
-                + "Phone;Samsung;A05;64;120.0;PINK;2023;5\n"
-                + "Phone;Samsung;A05;64;120.0;BLACK;1990;5\n");
+                + "BasicPhone;Samsung\n"
+                + "BasicPhone;Samsung;A05;abc;120.0;BLACK;2023;5\n"
+                + "BasicPhone;;A05;64;120.0;BLACK;2023;5\n"
+                + "BasicPhone;Samsung;A05;64;120.0;PINK;2023;5\n"
+                + "BasicPhone;Samsung;A05;64;120.0;BLACK;1990;5\n");
         Store store = new Store("Test store");
 
         PhoneFileManager.load(store, file.toString());
@@ -69,8 +69,8 @@ class PhoneFileManagerTest {
     @Test
     void testLoadSameLines() throws IOException {
         Path file = tempDir.resolve("same.txt");
-        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;5\n"
-                + "Phone;Samsung;A05;64;120.0;BLACK;2023;3\n");
+        Files.writeString(file, "BasicPhone;Samsung;A05;64;120.0;BLACK;2023;5\n"
+                + "BasicPhone;Samsung;A05;64;120.0;BLACK;2023;3\n");
         Store store = new Store("Test store");
 
         PhoneFileManager.load(store, file.toString());
@@ -83,9 +83,9 @@ class PhoneFileManagerTest {
     @Test
     void testLoadBadQuantity() throws IOException {
         Path file = tempDir.resolve("quantity.txt");
-        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;0\n"
-                + "Phone;Samsung;A05;64;120.0;BLACK;2023;abc\n"
-                + "Phone;Samsung;A05;64;120.0;BLACK;2023\n");
+        Files.writeString(file, "BasicPhone;Samsung;A05;64;120.0;BLACK;2023;0\n"
+                + "BasicPhone;Samsung;A05;64;120.0;BLACK;2023;abc\n"
+                + "BasicPhone;Samsung;A05;64;120.0;BLACK;2023\n");
         Store store = new Store("Test store");
 
         PhoneFileManager.load(store, file.toString());

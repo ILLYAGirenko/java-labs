@@ -113,7 +113,7 @@ public class PhoneFileManager {
         } else if (p[0].equals("RuggedPhone")) {
             phone = new RuggedPhone(p[1], p[2], memory, price, color, year, Integer.parseInt(p[7]), p[8]);
         } else {
-            phone = new Phone(p[1], p[2], memory, price, color, year);
+            phone = new BasicPhone(p[1], p[2], memory, price, color, year);
         }
         return phone;
     }
@@ -121,7 +121,7 @@ public class PhoneFileManager {
     /** Returns the number of phone fields for the type, or 0 if the type is unknown. */
     private static int getFieldCount(String type) {
         int count = 0;
-        if (type.equals("Phone")) {
+        if (type.equals("BasicPhone")) {
             count = 7;
         } else if (type.equals("SmartPhone") || type.equals("KeypadPhone")) {
             count = 8;

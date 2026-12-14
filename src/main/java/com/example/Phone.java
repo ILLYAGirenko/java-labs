@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * Represents a mobile phone.
  */
-public class Phone {
+public abstract class Phone {
     private String brand;
     private String model;
     private int memory;
@@ -24,7 +24,7 @@ public class Phone {
      * @param year   release year, from 2007 to 2030
      * @throws IllegalArgumentException if any parameter is invalid
      */
-    public Phone(String brand, String model, int memory, double price, Color color, int year) {
+    protected Phone(String brand, String model, int memory, double price, Color color, int year) {
         setBrand(brand);
         setModel(model);
         setMemory(memory);
@@ -39,7 +39,7 @@ public class Phone {
      * @param other phone to copy, must not be null
      * @throws IllegalArgumentException if other is null
      */
-    public Phone(Phone other) {
+    protected Phone(Phone other) {
         if (other == null) {
             throw new IllegalArgumentException("Phone to copy must not be null");
         }
@@ -135,10 +135,8 @@ public class Phone {
                 + ";" + color + ";" + year;
     }
 
-    /** Returns a copy of this phone. */
-    public Phone copy() {
-        return new Phone(this);
-    }
+    /** Returns a copy of this phone, every subclass creates its own type. */
+    public abstract Phone copy();
 
     /** Returns a string with all fields of the phone. */
     @Override

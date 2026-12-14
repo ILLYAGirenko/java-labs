@@ -91,7 +91,7 @@ public class Main {
     /** Prints the menu with phone types. */
     private static void printTypeMenu() {
         System.out.println();
-        System.out.println("1. Phone");
+        System.out.println("1. Basic phone");
         System.out.println("2. Smartphone");
         System.out.println("3. Keypad phone");
         System.out.println("4. Gaming phone");
@@ -120,7 +120,7 @@ public class Main {
      * Reads data from the keyboard and adds the phone to the store.
      * If the data is wrong, prints an error and returns to the menu.
      *
-     * @param type menu item: 1 - phone, 2 - smartphone, 3 - keypad phone,
+     * @param type menu item: 1 - basic phone, 2 - smartphone, 3 - keypad phone,
      *             4 - gaming phone, 5 - rugged phone
      */
     private static void addPhone(String type) {
@@ -148,7 +148,7 @@ public class Main {
                 String ipRating = input("IP rating: ");
                 phone = new RuggedPhone(brand, model, memory, price, color, year, buttonCount, ipRating);
             } else {
-                phone = new Phone(brand, model, memory, price, color, year);
+                phone = new BasicPhone(brand, model, memory, price, color, year);
             }
 
             int quantity = Integer.parseInt(input("Quantity: "));
