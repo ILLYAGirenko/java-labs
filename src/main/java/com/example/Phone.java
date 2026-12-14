@@ -5,7 +5,7 @@ import java.util.Objects;
 /**
  * Represents a mobile phone.
  */
-public abstract class Phone {
+public abstract class Phone implements Comparable<Phone> {
     private String brand;
     private String model;
     private int memory;
@@ -137,6 +137,22 @@ public abstract class Phone {
 
     /** Returns a copy of this phone, every subclass creates its own type. */
     public abstract Phone copy();
+
+    /**
+     * Compares phones by model, phones with the same model are compared by brand.
+     * Letter case is ignored.
+     *
+     * @param other phone to compare with
+     * @return negative number, zero or positive number
+     */
+    @Override
+    public int compareTo(Phone other) {
+        int result = model.compareToIgnoreCase(other.model);
+        if (result == 0) {
+            result = brand.compareToIgnoreCase(other.brand);
+        }
+        return result;
+    }
 
     /** Returns a string with all fields of the phone. */
     @Override

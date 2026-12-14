@@ -42,4 +42,23 @@ class PhoneTest {
         assertEquals(phone, copy);
         assertNotSame(phone, copy);
     }
+
+    /** Phones must be compared by model. */
+    @Test
+    void testCompareTo() {
+        Phone first = new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023);
+        Phone second = new SmartPhone("Apple", "iPhone 14", 128, 799.99, Color.WHITE, 2022, "iOS");
+
+        assertTrue(first.compareTo(second) < 0);
+        assertTrue(second.compareTo(first) > 0);
+    }
+
+    /** Phones with the same model must be compared by brand. */
+    @Test
+    void testCompareSameModel() {
+        Phone first = new BasicPhone("Alpha", "X1", 64, 120.0, Color.BLACK, 2023);
+        Phone second = new BasicPhone("Beta", "x1", 64, 120.0, Color.BLACK, 2023);
+
+        assertTrue(first.compareTo(second) < 0);
+    }
 }
