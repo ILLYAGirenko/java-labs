@@ -2,6 +2,7 @@ package com.example;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.io.IOException;
 
 /**
  * Console driver with a menu for working with the phone store.
@@ -10,15 +11,36 @@ public class Main {
     private static Scanner sc = new Scanner(System.in);
     private static Store store = new Store("Phone Store");
     private static final String FILE_NAME = "input.txt";
+    private static PhoneRepository repository;
 
     /**
-     * Prints the header, loads phones from the file, runs the menu loop
-     * and saves phones to the file when the user chooses exit.
+     * Prints the header, reads the database config and starts the menu.
      *
-     * @param args not used
+     * @param args args[0] is the path to the config file
      */
     public static void main(String[] args) {
         printHeader();
+        if (args.length == 0) {
+            System.out.println("Usage: java com.example.Main <config file>");
+        } else {
+            try {
+                repository = new PhoneRepository(args[0]);
+            } catch (IOException e) {
+                System.out.println("Error: cannot read config file: " + e.getMessage());
+            } catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage());
+            }
+            if (repository != null) {
+                runMenu();
+            }
+        }
+    }
+
+    /**
+     * Loads phones from the file, runs the menu loop
+     * and saves phones to the file when the user chooses exit.
+     */
+    private static void runMenu() {
         PhoneFileManager.load(store, FILE_NAME);
         String choice = "";
         while (!choice.equals("4")) {
@@ -42,7 +64,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 11");
+        System.out.println(" Practical work 12");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -157,7 +179,9 @@ public class Main {
             } else {
                 System.out.println("Phone already exists, quantity updated");
             }
-        } catch (NumberFormatException e) {
+            if (repository.save(phone)) {
+                System.out.println("Saved to database");
+            }        } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
