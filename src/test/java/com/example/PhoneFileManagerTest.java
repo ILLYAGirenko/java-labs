@@ -64,4 +64,32 @@ class PhoneFileManagerTest {
 
         assertTrue(store.getItems().isEmpty());
     }
+
+    /** Equal lines must become one item with the total quantity. */
+    @Test
+    void testLoadSameLines() throws IOException {
+        Path file = tempDir.resolve("same.txt");
+        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;5\n"
+                + "Phone;Samsung;A05;64;120.0;BLACK;2023;3\n");
+        Store store = new Store("Test store");
+
+        PhoneFileManager.load(store, file.toString());
+
+        assertEquals(1, store.getItems().size());
+        assertEquals(8, store.getItems().get(0).getQuantity());
+    }
+
+    /** Lines with a wrong or missing quantity must be skipped. */
+    @Test
+    void testLoadBadQuantity() throws IOException {
+        Path file = tempDir.resolve("quantity.txt");
+        Files.writeString(file, "Phone;Samsung;A05;64;120.0;BLACK;2023;0\n"
+                + "Phone;Samsung;A05;64;120.0;BLACK;2023;abc\n"
+                + "Phone;Samsung;A05;64;120.0;BLACK;2023\n");
+        Store store = new Store("Test store");
+
+        PhoneFileManager.load(store, file.toString());
+
+        assertTrue(store.getItems().isEmpty());
+    }
 }
