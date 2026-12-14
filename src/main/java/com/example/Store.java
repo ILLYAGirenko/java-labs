@@ -1,6 +1,7 @@
 package com.example;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * A phone store that keeps phones and their quantity.
@@ -61,6 +62,13 @@ public class Store {
     /** Returns a new list with all items of the store. */
     public ArrayList<StoreItem> getItems() {
         return new ArrayList<>(items);
+    }
+
+    /** Returns a sorted copy of the items, the store itself is not changed. */
+    public ArrayList<StoreItem> getSortedItems() {
+        ArrayList<StoreItem> sorted = getItems();
+        Collections.sort(sorted);
+        return sorted;
     }
 
     /** Returns the item with an equal phone or null if there is none. */

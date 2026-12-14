@@ -21,7 +21,7 @@ public class Main {
         printHeader();
         PhoneFileManager.load(store, FILE_NAME);
         String choice = "";
-        while (!choice.equals("4")) {
+        while (!choice.equals("5")) {
             printMenu();
             choice = input("Your choice: ");
             if (choice.equals("1")) {
@@ -30,8 +30,10 @@ public class Main {
                 createPhone();
             } else if (choice.equals("3")) {
                 printPhones();
-            } else if (!choice.equals("4")) {
-                System.out.println("Error: choose a number from 1 to 4");
+            } else if (choice.equals("4")) {
+                printSortedPhones();
+            } else if (!choice.equals("5")) {
+                System.out.println("Error: choose a number from 1 to 5");
             }
         }
         PhoneFileManager.save(store, FILE_NAME);
@@ -42,7 +44,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 11");
+        System.out.println(" Practical work 13");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -53,7 +55,8 @@ public class Main {
         System.out.println("1. Search phone");
         System.out.println("2. Create new phone");
         System.out.println("3. Show all phones");
-        System.out.println("4. Exit");
+        System.out.println("4. Show sorted phones");
+        System.out.println("5. Exit");
     }
 
     /** Prints the search menu. */
@@ -91,7 +94,7 @@ public class Main {
     /** Prints the menu with phone types. */
     private static void printTypeMenu() {
         System.out.println();
-        System.out.println("1. Phone");
+        System.out.println("1. Basic phone");
         System.out.println("2. Smartphone");
         System.out.println("3. Keypad phone");
         System.out.println("4. Gaming phone");
@@ -120,7 +123,7 @@ public class Main {
      * Reads data from the keyboard and adds the phone to the store.
      * If the data is wrong, prints an error and returns to the menu.
      *
-     * @param type menu item: 1 - phone, 2 - smartphone, 3 - keypad phone,
+     * @param type menu item: 1 - basic phone, 2 - smartphone, 3 - keypad phone,
      *             4 - gaming phone, 5 - rugged phone
      */
     private static void addPhone(String type) {
@@ -148,7 +151,7 @@ public class Main {
                 String ipRating = input("IP rating: ");
                 phone = new RuggedPhone(brand, model, memory, price, color, year, buttonCount, ipRating);
             } else {
-                phone = new Phone(brand, model, memory, price, color, year);
+                phone = new BasicPhone(brand, model, memory, price, color, year);
             }
 
             int quantity = Integer.parseInt(input("Quantity: "));
@@ -171,6 +174,17 @@ public class Main {
             System.out.println("The list is empty");
         } else {
             System.out.println(store.getName() + ":");
+            printList(items);
+        }
+    }
+
+    /** Prints all phones sorted by model. */
+    private static void printSortedPhones() {
+        ArrayList<StoreItem> items = store.getSortedItems();
+        if (items.isEmpty()) {
+            System.out.println("The list is empty");
+        } else {
+            System.out.println("Phones sorted by model:");
             printList(items);
         }
     }

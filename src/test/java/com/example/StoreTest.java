@@ -14,7 +14,7 @@ class StoreTest {
     /** Creates a store with three phones for the tests. */
     private Store createStore() {
         Store store = new Store("Test store");
-        store.addNewPhone(new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 10);
+        store.addNewPhone(new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 10);
         store.addNewPhone(new SmartPhone("Apple", "iPhone 14", 128, 799.99, Color.WHITE, 2022, "iOS"), 5);
         store.addNewPhone(new KeypadPhone("Nokia", "105", 4, 25.0, Color.BLUE, 2019, 17), 20);
         return store;
@@ -25,7 +25,7 @@ class StoreTest {
     void testAddNewPhone() {
         Store store = createStore();
 
-        boolean isNew = store.addNewPhone(new Phone("Samsung", "A15", 128, 180.0, Color.BLUE, 2024), 2);
+        boolean isNew = store.addNewPhone(new BasicPhone("Samsung", "A15", 128, 180.0, Color.BLUE, 2024), 2);
 
         assertTrue(isNew);
         assertEquals(4, store.getItems().size());
@@ -36,7 +36,7 @@ class StoreTest {
     void testAddExistingPhone() {
         Store store = createStore();
 
-        boolean isNew = store.addNewPhone(new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 3);
+        boolean isNew = store.addNewPhone(new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 3);
 
         assertFalse(isNew);
         assertEquals(3, store.getItems().size());
@@ -47,7 +47,7 @@ class StoreTest {
     @Test
     void testAddException() {
         Store store = createStore();
-        Phone phone = new Phone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023);
+        Phone phone = new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023);
 
         assertThrows(IllegalArgumentException.class, () -> store.addNewPhone(phone, -1));
         assertEquals(10, store.getItems().get(0).getQuantity());
@@ -77,5 +77,35 @@ class StoreTest {
         ArrayList<StoreItem> found = store.findByColor(Color.RED);
         assertTrue(found.isEmpty());
         assertEquals(3, store.getItems().size());
+    }
+
+    /** Sorting an empty store must give an empty list. */
+    @Test
+    void testSortEmpty() {
+        Store store = new Store("Test store");
+
+        assertTrue(store.getSortedItems().isEmpty());
+    }
+
+    /** Sorting one phone must keep it. */
+    @Test
+    void testSortOne() {
+        Store store = new Store("Test store");
+        store.addNewPhone(new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023), 1);
+
+        assertEquals(1, store.getSortedItems().size());
+    }
+
+    /** Phones must be sorted by model and the store order must stay. */
+    @Test
+    void testSortSeveral() {
+        Store store = createStore();
+
+        ArrayList<StoreItem> sorted = store.getSortedItems();
+
+        assertEquals("105", sorted.get(0).getPhone().getModel());
+        assertEquals("A05", sorted.get(1).getPhone().getModel());
+        assertEquals("iPhone 14", sorted.get(2).getPhone().getModel());
+        assertEquals("A05", store.getItems().get(0).getPhone().getModel());
     }
 }

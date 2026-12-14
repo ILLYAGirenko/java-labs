@@ -1,4 +1,4 @@
-Phone;Samsung;A05;64;120.0;BLACK;2023;10
+BasicPhone;Samsung;A05;64;120.0;BLACK;2023;10
 SmartPhone;Apple;iPhone 14;128;799.99;WHITE;2022;iOS;5
 KeypadPhone;Nokia;105;4;25.0;BLUE;2019;17;20
 GamingPhone;Asus;ROG 8;256;1099.0;BLACK;2024;Android;165;3
