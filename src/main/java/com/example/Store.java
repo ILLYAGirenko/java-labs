@@ -2,6 +2,7 @@ package com.example;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 
 /**
  * A phone store that keeps phones and their quantity.
@@ -69,6 +70,56 @@ public class Store {
         ArrayList<StoreItem> sorted = getItems();
         Collections.sort(sorted);
         return sorted;
+    }
+
+    /**
+     * Returns a copy of the items sorted by the given comparator,
+     * the store itself is not changed.
+     *
+     * @param comparator sorting rule, must not be null
+     * @return new sorted list
+     * @throws IllegalArgumentException if the comparator is null
+     */
+    public ArrayList<StoreItem> getSortedItems(Comparator<StoreItem> comparator) {
+        if (comparator == null) {
+            throw new IllegalArgumentException("Comparator must not be null");
+        }
+        ArrayList<StoreItem> sorted = getItems();
+        Collections.sort(sorted, comparator);
+        return sorted;
+    }
+
+    /** Returns a comparator that sorts by model, then by brand. */
+    public static Comparator<StoreItem> getModelComparator() {
+        return new Comparator<StoreItem>() {
+            /** Compares two items by the natural order of their phones. */
+            @Override
+            public int compare(StoreItem o1, StoreItem o2) {
+                return o1.compareTo(o2);
+            }
+        };
+    }
+
+    /** Returns a comparator that sorts by price, cheap phones first. */
+    public static Comparator<StoreItem> getPriceComparator() {
+        return new Comparator<StoreItem>() {
+            /** Compares two items by price. */
+            @Override
+            public int compare(StoreItem o1, StoreItem o2) {
+                return Double.compare(o1.getPhone().getPrice(), o2.getPhone().getPrice());
+            }
+        };
+    }
+
+    /** Returns a comparator that sorts by release year, new phones first. */
+    public static Comparator<StoreItem> getYearComparator() {
+        return new Comparator<StoreItem>() {
+            /** Compares two items by year in reverse order. */
+            @Override
+            public int compare(StoreItem o1, StoreItem o2) {
+                return Integer.compare(o2.getPhone().getYear(), o1.getPhone().getYear());
+            }
+        };
     }
 
     /** Returns the item with an equal phone or null if there is none. */
