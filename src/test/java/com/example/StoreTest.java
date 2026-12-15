@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.function.Executable;
 
 /**
  * Tests for the Store class.
@@ -49,7 +50,13 @@ class StoreTest {
         Store store = createStore();
         Phone phone = new BasicPhone("Samsung", "A05", 64, 120.0, Color.BLACK, 2023);
 
-        assertThrows(IllegalArgumentException.class, () -> store.addNewPhone(phone, -1));
+        assertThrows(IllegalArgumentException.class, new Executable() {
+            /** Adds a phone with negative quantity. */
+            @Override
+            public void execute() {
+                store.addNewPhone(phone, -1);
+            }
+        });
         assertEquals(10, store.getItems().get(0).getQuantity());
     }
 
@@ -107,5 +114,35 @@ class StoreTest {
         assertEquals("A05", sorted.get(1).getPhone().getModel());
         assertEquals("iPhone 14", sorted.get(2).getPhone().getModel());
         assertEquals("A05", store.getItems().get(0).getPhone().getModel());
+    }
+
+    /** Model comparator must sort phones by model. */
+    @Test
+    void testSortByModel() {
+        ArrayList<StoreItem> sorted = createStore().getSortedItems(Store.getModelComparator());
+
+        assertEquals("105", sorted.get(0).getPhone().getModel());
+        assertEquals("iPhone 14", sorted.get(2).getPhone().getModel());
+    }
+
+    /** Price comparator must put the cheapest phone first. */
+    @Test
+    void testSortByPrice() {
+        Store store = createStore();
+        store.addNewPhone(new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021), 1);
+
+        ArrayList<StoreItem> sorted = store.getSortedItems(Store.getPriceComparator());
+
+        assertEquals("Z1", sorted.get(0).getPhone().getModel());
+        assertEquals("iPhone 14", sorted.get(3).getPhone().getModel());
+    }
+
+    /** Year comparator must put the newest phone first. */
+    @Test
+    void testSortByYear() {
+        ArrayList<StoreItem> sorted = createStore().getSortedItems(Store.getYearComparator());
+
+        assertEquals(2023, sorted.get(0).getPhone().getYear());
+        assertEquals(2019, sorted.get(2).getPhone().getYear());
     }
 }

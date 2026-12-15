@@ -2,6 +2,7 @@ package com.example;
 
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.Comparator;
 
 /**
  * Console driver with a menu for working with the phone store.
@@ -31,7 +32,7 @@ public class Main {
             } else if (choice.equals("3")) {
                 printPhones();
             } else if (choice.equals("4")) {
-                printSortedPhones();
+                sortPhones();
             } else if (!choice.equals("5")) {
                 System.out.println("Error: choose a number from 1 to 5");
             }
@@ -44,7 +45,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 13");
+        System.out.println(" Practical work 14");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -178,13 +179,37 @@ public class Main {
         }
     }
 
-    /** Prints all phones sorted by model. */
-    private static void printSortedPhones() {
-        ArrayList<StoreItem> items = store.getSortedItems();
+    /** Prints the sorting menu. */
+    private static void printSortMenu() {
+        System.out.println();
+        System.out.println("1. Sort by model");
+        System.out.println("2. Sort by price (cheap first)");
+        System.out.println("3. Sort by year (new first)");
+        System.out.println("0. Back to main menu");
+    }
+
+    /** Asks for the sorting criterion and shows the sorted phones. */
+    private static void sortPhones() {
+        printSortMenu();
+        String choice = input("Sort by: ");
+        if (choice.equals("1")) {
+            printSortedPhones(Store.getModelComparator(), "model");
+        } else if (choice.equals("2")) {
+            printSortedPhones(Store.getPriceComparator(), "price");
+        } else if (choice.equals("3")) {
+            printSortedPhones(Store.getYearComparator(), "year");
+        } else if (!choice.equals("0")) {
+            System.out.println("Error: choose a number from 0 to 3");
+        }
+    }
+
+    /** Prints all phones sorted by the given comparator. */
+    private static void printSortedPhones(Comparator<StoreItem> comparator, String criterion) {
+        ArrayList<StoreItem> items = store.getSortedItems(comparator);
         if (items.isEmpty()) {
             System.out.println("The list is empty");
         } else {
-            System.out.println("Phones sorted by model:");
+            System.out.println("Phones sorted by " + criterion + ":");
             printList(items);
         }
     }
