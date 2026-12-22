@@ -91,35 +91,17 @@ public class Store {
 
     /** Returns a comparator that sorts by model, then by brand. */
     public static Comparator<StoreItem> getModelComparator() {
-        return new Comparator<StoreItem>() {
-            /** Compares two items by the natural order of their phones. */
-            @Override
-            public int compare(StoreItem o1, StoreItem o2) {
-                return o1.compareTo(o2);
-            }
-        };
+        return (o1, o2) -> o1.compareTo(o2);
     }
 
     /** Returns a comparator that sorts by price, cheap phones first. */
     public static Comparator<StoreItem> getPriceComparator() {
-        return new Comparator<StoreItem>() {
-            /** Compares two items by price. */
-            @Override
-            public int compare(StoreItem o1, StoreItem o2) {
-                return Double.compare(o1.getPhone().getPrice(), o2.getPhone().getPrice());
-            }
-        };
+        return (o1, o2) -> Double.compare(o1.getPhone().getPrice(), o2.getPhone().getPrice());
     }
 
     /** Returns a comparator that sorts by release year, new phones first. */
     public static Comparator<StoreItem> getYearComparator() {
-        return new Comparator<StoreItem>() {
-            /** Compares two items by year in reverse order. */
-            @Override
-            public int compare(StoreItem o1, StoreItem o2) {
-                return Integer.compare(o2.getPhone().getYear(), o1.getPhone().getYear());
-            }
-        };
+        return (o1, o2) -> Integer.compare(o2.getPhone().getYear(), o1.getPhone().getYear());
     }
 
     /** Returns the item with an equal phone or null if there is none. */
