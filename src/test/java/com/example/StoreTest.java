@@ -3,7 +3,7 @@ package com.example;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-
+import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -168,5 +168,32 @@ class StoreTest {
         assertEquals("B1", byPrice.get(2).getPhone().getModel());
         assertEquals("A05", byYear.get(0).getPhone().getModel());
         assertEquals("B1", byYear.get(1).getPhone().getModel());
+    }
+    /** Search by UUID must find the item. */
+    @Test
+    void testFindByUuid() {
+        Store store = createStore();
+        Phone phone = store.getItems().get(1).getPhone();
+
+        StoreItem found = store.findByUuid(phone.getUuid().toString());
+
+        assertNotNull(found);
+        assertSame(phone, found.getPhone());
+    }
+
+    /** Unknown UUID must give null. */
+    @Test
+    void testFindByUuidNotFound() {
+        Store store = createStore();
+
+        assertNull(store.findByUuid(UUID.randomUUID().toString()));
+    }
+
+    /** Wrong UUID format must throw an exception. */
+    @Test
+    void testFindByUuidWrongFormat() {
+        Store store = createStore();
+
+        assertThrows(IllegalArgumentException.class, () -> store.findByUuid("abc"));
     }
 }
