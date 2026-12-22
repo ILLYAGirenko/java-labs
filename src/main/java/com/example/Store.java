@@ -195,4 +195,31 @@ public class Store {
         }
         return result;
     }
+
+    /**
+     * Replaces the data of an existing phone with the data of a new phone.
+     * The quantity and the UUID of the existing phone are kept.
+     *
+     * @param existing phone that is in the store, must not be null
+     * @param newPhone phone with the new data, must not be null
+     * @return true if the phone was updated, false if the existing phone was not found
+     * @throws IllegalArgumentException if a parameter is null or the store
+     *                                  already has another phone with the new data
+     */
+    public boolean update(Phone existing, Phone newPhone) {
+        if (existing == null || newPhone == null) {
+            throw new IllegalArgumentException("Phone must not be null");
+        }
+        StoreItem item = findItem(existing);
+        boolean found = item != null;
+        if (found) {
+            StoreItem other = findItem(newPhone);
+            if (other != null && other != item) {
+                throw new IllegalArgumentException("Phone with such data already exists");
+            }
+            newPhone.setUuid(item.getPhone().getUuid());
+            item.setPhone(newPhone);
+        }
+        return found;
+    }
 }
