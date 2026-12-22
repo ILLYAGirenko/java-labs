@@ -6,6 +6,7 @@ import org.junit.jupiter.api.io.TempDir;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +34,13 @@ class PhoneFileManagerTest {
         Store loaded = new Store("Loaded store");
         PhoneFileManager.load(loaded, fileName);
 
-        assertEquals(store.getItems().toString(), loaded.getItems().toString());
+        ArrayList<StoreItem> expected = store.getItems();
+        ArrayList<StoreItem> actual = loaded.getItems();
+        assertEquals(expected.size(), actual.size());
+        for (int i = 0; i < expected.size(); i++) {
+            assertEquals(expected.get(i).getPhone(), actual.get(i).getPhone());
+            assertEquals(expected.get(i).getQuantity(), actual.get(i).getQuantity());
+        }
     }
 
     /** Wrong lines must be skipped and the correct line must be loaded. */

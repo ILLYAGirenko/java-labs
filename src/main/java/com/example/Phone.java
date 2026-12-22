@@ -1,11 +1,13 @@
 package com.example;
 
 import java.util.Objects;
+import java.util.UUID;
 
 /**
  * Represents a mobile phone.
  */
-public abstract class Phone implements Comparable<Phone> {
+public abstract class Phone implements Comparable<Phone>, Identifiable {
+    private UUID uuid;
     private String brand;
     private String model;
     private int memory;
@@ -25,6 +27,7 @@ public abstract class Phone implements Comparable<Phone> {
      * @throws IllegalArgumentException if any parameter is invalid
      */
     protected Phone(String brand, String model, int memory, double price, Color color, int year) {
+        uuid = UUID.randomUUID();
         setBrand(brand);
         setModel(model);
         setMemory(memory);
@@ -40,6 +43,7 @@ public abstract class Phone implements Comparable<Phone> {
      * @throws IllegalArgumentException if other is null
      */
     protected Phone(Phone other) {
+        uuid = UUID.randomUUID();
         if (other == null) {
             throw new IllegalArgumentException("Phone to copy must not be null");
         }
@@ -49,6 +53,12 @@ public abstract class Phone implements Comparable<Phone> {
         setPrice(other.price);
         setColor(other.color);
         setYear(other.year);
+    }
+
+    /** Returns the UUID of the phone. */
+    @Override
+    public UUID getUuid() {
+        return uuid;
     }
 
     /** Returns the brand. */
@@ -154,11 +164,11 @@ public abstract class Phone implements Comparable<Phone> {
         return result;
     }
 
-    /** Returns a string with all fields of the phone. */
+    /** Returns a string with all fields of the phone and its UUID. */
     @Override
     public String toString() {
         return "Phone{brand='" + brand + "', model='" + model + "', memory=" + memory + "GB, price=" + price
-                + ", color='" + color + "', year=" + year + "}";
+                + ", color='" + color + "', year=" + year + ", uuid=" + uuid + "}";
     }
 
     /** Compares two phones by all fields. */
