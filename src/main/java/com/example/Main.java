@@ -344,6 +344,32 @@ public class Main {
         }
     }
 
+    /**
+     * Lets the user choose a phone, asks for confirmation and removes the phone
+     * with all its quantity from the store.
+     */
+    private static void deletePhone() {
+        try {
+            Phone phone = selectPhone();
+            if (phone != null) {
+                String answer = input("Delete " + phone.getBrand() + " " + phone.getModel() + "? (y/n): ");
+                if (answer.equalsIgnoreCase("y")) {
+                    if (store.delete(phone)) {
+                        System.out.println("Phone deleted");
+                    } else {
+                        System.out.println("Phone not found");
+                    }
+                } else {
+                    System.out.println("Deletion cancelled");
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Error: a number was expected");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
     /** Prints the search result. */
     private static void printResults(ArrayList<StoreItem> found) {
         if (found.isEmpty()) {
