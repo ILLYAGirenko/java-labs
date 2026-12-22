@@ -61,4 +61,32 @@ class PhoneTest {
 
         assertTrue(first.compareTo(second) < 0);
     }
+
+    /** New phone must get a UUID that is shown in toString. */
+    @Test
+    void testUuidCreated() {
+        Phone phone = new BasicPhone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
+
+        assertNotNull(phone.getUuid());
+        assertTrue(phone.toString().contains(phone.getUuid().toString()));
+    }
+
+    /** Equal phones must still have different UUIDs. */
+    @Test
+    void testUuidUnique() {
+        Phone first = new BasicPhone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
+        Phone second = new BasicPhone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
+
+        assertEquals(first, second);
+        assertNotEquals(first.getUuid(), second.getUuid());
+    }
+
+    /** Copy must have its own UUID. */
+    @Test
+    void testCopyUuid() {
+        Phone phone = new BasicPhone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
+        Phone copy = phone.copy();
+
+        assertNotEquals(phone.getUuid(), copy.getUuid());
+    }
 }
