@@ -245,4 +245,34 @@ class StoreTest {
 
         assertThrows(IllegalArgumentException.class, () -> store.update(null, null));
     }
+
+    /** Delete must remove the phone from the store. */
+    @Test
+    void testDelete() {
+        Store store = createStore();
+        Phone phone = store.getItems().get(1).getPhone();
+
+        assertTrue(store.delete(phone));
+        assertEquals(2, store.getItems().size());
+        assertTrue(store.findByBrand("Apple").isEmpty());
+    }
+
+    /** Delete of a phone that is not in the store must give false. */
+    @Test
+    void testDeleteNotFound() {
+        Store store = createStore();
+        Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
+
+        assertFalse(store.delete(phone));
+        assertEquals(3, store.getItems().size());
+    }
+
+    /** Delete in an empty store must give false. */
+    @Test
+    void testDeleteEmpty() {
+        Store store = new Store("Test store");
+        Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
+
+        assertFalse(store.delete(phone));
+    }
 }
