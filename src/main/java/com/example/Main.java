@@ -45,7 +45,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 15");
+        System.out.println(" Practical work 16");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -66,6 +66,7 @@ public class Main {
         System.out.println("1. Search by brand");
         System.out.println("2. Search by price range");
         System.out.println("3. Search by color");
+        System.out.println("4. Search by UUID");
         System.out.println("0. Back to main menu");
     }
 
@@ -82,8 +83,10 @@ public class Main {
                 printResults(store.findByPriceRange(min, max));
             } else if (choice.equals("3")) {
                 printResults(store.findByColor(inputColor()));
+            } else if (choice.equals("4")) {
+                printUuidResult(store.findByUuid(input("UUID: ")));
             } else if (!choice.equals("0")) {
-                System.out.println("Error: choose a number from 0 to 3");
+                System.out.println("Error: choose a number from 0 to 4");
             }
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
@@ -211,6 +214,16 @@ public class Main {
         } else {
             System.out.println("Phones sorted by " + criterion + ":");
             printList(items);
+        }
+    }
+
+    /** Prints the phone found by UUID. */
+    private static void printUuidResult(StoreItem item) {
+        if (item == null) {
+            System.out.println("No phone found with this UUID");
+        } else {
+            System.out.println("Phone found:");
+            System.out.println(item);
         }
     }
 
