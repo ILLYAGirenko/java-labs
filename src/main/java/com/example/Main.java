@@ -22,7 +22,7 @@ public class Main {
         printHeader();
         PhoneFileManager.load(store, FILE_NAME);
         String choice = "";
-        while (!choice.equals("5")) {
+        while (!choice.equals("7")) {
             printMenu();
             choice = input("Your choice: ");
             if (choice.equals("1")) {
@@ -30,11 +30,15 @@ public class Main {
             } else if (choice.equals("2")) {
                 createPhone();
             } else if (choice.equals("3")) {
-                printPhones();
+                modifyPhone();
             } else if (choice.equals("4")) {
+                deletePhone();
+            } else if (choice.equals("5")) {
+                printPhones();
+            } else if (choice.equals("6")) {
                 sortPhones();
-            } else if (!choice.equals("5")) {
-                System.out.println("Error: choose a number from 1 to 5");
+            } else if (!choice.equals("7")) {
+                System.out.println("Error: choose a number from 1 to 7");
             }
         }
         PhoneFileManager.save(store, FILE_NAME);
@@ -45,7 +49,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 16");
+        System.out.println(" Practical work 17");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -55,9 +59,11 @@ public class Main {
         System.out.println();
         System.out.println("1. Search phone");
         System.out.println("2. Create new phone");
-        System.out.println("3. Show all phones");
-        System.out.println("4. Show sorted phones");
-        System.out.println("5. Exit");
+        System.out.println("3. Modify phone");
+        System.out.println("4. Delete phone");
+        System.out.println("5. Show all phones");
+        System.out.println("6. Show sorted phones");
+        System.out.println("7. Exit");
     }
 
     /** Prints the search menu. */

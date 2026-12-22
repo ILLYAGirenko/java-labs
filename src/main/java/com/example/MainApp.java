@@ -100,7 +100,7 @@ public class MainApp extends Application {
         root.setPadding(new Insets(15));
 
         refreshList();
-        stage.setTitle("Phone Manager - Practical work 16");
+        stage.setTitle("Phone Manager - Practical work 17");
         stage.setScene(new Scene(root, 1000, 680));
         stage.show();
     }
