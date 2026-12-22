@@ -3,7 +3,6 @@ package com.example;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.function.Executable;
 
 /**
  * Tests for the common logic of the Phone class.
@@ -15,25 +14,14 @@ class PhoneTest {
     void testSetterException() {
         Phone phone = new BasicPhone("Apple", "iPhone 14", 128, 799.99, Color.BLACK, 2022);
 
-        assertThrows(IllegalArgumentException.class, new Executable() {
-            /** Sets negative memory. */
-            @Override
-            public void execute() {
-                phone.setMemory(-1);
-            }
-        });
+        assertThrows(IllegalArgumentException.class, () -> phone.setMemory(-1));
     }
 
     /** Constructor must throw an exception for wrong data. */
     @Test
     void testConstructorException() {
-        assertThrows(IllegalArgumentException.class, new Executable() {
-            /** Creates a phone with wrong data. */
-            @Override
-            public void execute() {
-                new BasicPhone("", "iPhone 14", -5, 0.0, null, 1990);
-            }
-        });
+        assertThrows(IllegalArgumentException.class,
+                () -> new BasicPhone("", "iPhone 14", -5, 0.0, null, 1990));
     }
 
     /** Setter must save a correct value. */
