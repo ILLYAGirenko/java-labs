@@ -45,7 +45,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 14");
+        System.out.println(" Practical work 15");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
