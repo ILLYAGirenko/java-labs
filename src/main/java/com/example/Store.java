@@ -3,6 +3,7 @@ package com.example;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.UUID;
 
 /**
  * A phone store that keeps phones and their quantity.
@@ -167,5 +168,31 @@ public class Store {
             }
         }
         return found;
+    }
+
+    /**
+     * Finds the item whose phone has the given UUID.
+     *
+     * @param text UUID as a string
+     * @return found item or null if there is none
+     * @throws IllegalArgumentException if the string is not a correct UUID
+     */
+    public StoreItem findByUuid(String text) {
+        if (text == null) {
+            throw new IllegalArgumentException("Wrong UUID format");
+        }
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(text);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Wrong UUID format");
+        }
+        StoreItem result = null;
+        for (StoreItem item : items) {
+            if (item.getPhone().getUuid().equals(uuid)) {
+                result = item;
+            }
+        }
+        return result;
     }
 }
