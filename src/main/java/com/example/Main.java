@@ -227,6 +227,123 @@ public class Main {
         }
     }
 
+    /**
+     * Shows the phones and asks for the number of one of them.
+     * Returns null if the store is empty or the user cancels.
+     *
+     * @return chosen phone or null
+     * @throws NumberFormatException    if the number is not a number
+     * @throws IllegalArgumentException if the number is out of range
+     */
+    private static Phone selectPhone() {
+        ArrayList<StoreItem> items = store.getItems();
+        Phone phone = null;
+        if (items.isEmpty()) {
+            System.out.println("The list is empty");
+        } else {
+            printList(items);
+            int number = Integer.parseInt(input("Phone number (0 - cancel): "));
+            if (number == 0) {
+                System.out.println("Cancelled");
+            } else if (number < 1 || number > items.size()) {
+                throw new IllegalArgumentException("Phone number is out of range");
+            } else {
+                phone = items.get(number - 1).getPhone();
+            }
+        }
+        return phone;
+    }
+
+    /** Prints the attributes that can be changed for this type of phone. */
+    private static void printAttributeMenu(Phone phone) {
+        System.out.println();
+        System.out.println("1. Brand");
+        System.out.println("2. Model");
+        System.out.println("3. Memory");
+        System.out.println("4. Price");
+        System.out.println("5. Color");
+        System.out.println("6. Year");
+        if (phone instanceof SmartPhone) {
+            System.out.println("7. Operating system");
+        } else if (phone instanceof KeypadPhone) {
+            System.out.println("7. Number of buttons");
+        }
+        if (phone instanceof GamingPhone) {
+            System.out.println("8. Refresh rate");
+        } else if (phone instanceof RuggedPhone) {
+            System.out.println("8. IP rating");
+        }
+        System.out.println("0. Cancel");
+    }
+
+    /**
+     * Asks for an attribute and a new value and sets it to the phone.
+     *
+     * @param phone phone to change, it is a copy of the phone from the store
+     * @return true if the attribute was changed, false if the user cancelled or chose a wrong number
+     * @throws NumberFormatException    if a number was expected
+     * @throws IllegalArgumentException if the new value is wrong
+     */
+    private static boolean changeAttribute(Phone phone) {
+        printAttributeMenu(phone);
+        String choice = input("Attribute: ");
+        boolean changed = true;
+        if (choice.equals("1")) {
+            phone.setBrand(input("New brand: "));
+        } else if (choice.equals("2")) {
+            phone.setModel(input("New model: "));
+        } else if (choice.equals("3")) {
+            phone.setMemory(Integer.parseInt(input("New memory (GB): ")));
+        } else if (choice.equals("4")) {
+            phone.setPrice(Double.parseDouble(input("New price: ")));
+        } else if (choice.equals("5")) {
+            phone.setColor(inputColor());
+        } else if (choice.equals("6")) {
+            phone.setYear(Integer.parseInt(input("New year: ")));
+        } else if (choice.equals("7") && phone instanceof SmartPhone) {
+            ((SmartPhone) phone).setOs(input("New operating system: "));
+        } else if (choice.equals("7") && phone instanceof KeypadPhone) {
+            ((KeypadPhone) phone).setButtonCount(Integer.parseInt(input("New number of buttons: ")));
+        } else if (choice.equals("8") && phone instanceof GamingPhone) {
+            ((GamingPhone) phone).setRefreshRate(Integer.parseInt(input("New refresh rate (Hz): ")));
+        } else if (choice.equals("8") && phone instanceof RuggedPhone) {
+            ((RuggedPhone) phone).setIpRating(input("New IP rating: "));
+        } else {
+            changed = false;
+            if (choice.equals("0")) {
+                System.out.println("Modification cancelled");
+            } else {
+                System.out.println("Error: wrong attribute number");
+            }
+        }
+        return changed;
+    }
+
+    /**
+     * Lets the user choose a phone and an attribute, changes a copy of the phone
+     * and gives it to the store. If the data is wrong, prints an error and
+     * the phone in the store stays the same.
+     */
+    private static void modifyPhone() {
+        try {
+            Phone old = selectPhone();
+            if (old != null) {
+                Phone changed = old.copy();
+                if (changeAttribute(changed)) {
+                    if (store.update(old, changed)) {
+                        System.out.println("Phone updated");
+                    } else {
+                        System.out.println("Phone not found");
+                    }
+                }
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Error: a number was expected");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+
     /** Prints the search result. */
     private static void printResults(ArrayList<StoreItem> found) {
         if (found.isEmpty()) {
