@@ -222,4 +222,23 @@ public class Store {
         }
         return found;
     }
+
+    /**
+     * Removes the item with the given phone from the store.
+     *
+     * @param existing phone to remove, must not be null
+     * @return true if the phone was removed, false if it was not found
+     * @throws IllegalArgumentException if the phone is null
+     */
+    public boolean delete(Phone existing) {
+        if (existing == null) {
+            throw new IllegalArgumentException("Phone must not be null");
+        }
+        StoreItem item = findItem(existing);
+        boolean found = item != null;
+        if (found) {
+            items.remove(item);
+        }
+        return found;
+    }
 }
