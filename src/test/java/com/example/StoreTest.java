@@ -145,4 +145,35 @@ class StoreTest {
         assertEquals(2023, sorted.get(0).getPhone().getYear());
         assertEquals(2019, sorted.get(2).getPhone().getYear());
     }
+
+    /** Sorting an empty store with a comparator must give an empty list. */
+    @Test
+    void testSortEmptyWithComparator() {
+        Store store = new Store("Test store");
+
+        assertTrue(store.getSortedItems(Store.getPriceComparator()).isEmpty());
+    }
+
+    /** Null comparator must throw an exception. */
+    @Test
+    void testSortNullComparator() {
+        Store store = createStore();
+
+        assertThrows(IllegalArgumentException.class, () -> store.getSortedItems(null));
+    }
+
+    /** Phones with the same price or year must keep the store order. */
+    @Test
+    void testSortSameValues() {
+        Store store = createStore();
+        store.addNewPhone(new BasicPhone("Alpha", "B1", 64, 120.0, Color.BLACK, 2023), 1);
+
+        ArrayList<StoreItem> byPrice = store.getSortedItems(Store.getPriceComparator());
+        ArrayList<StoreItem> byYear = store.getSortedItems(Store.getYearComparator());
+
+        assertEquals("A05", byPrice.get(1).getPhone().getModel());
+        assertEquals("B1", byPrice.get(2).getPhone().getModel());
+        assertEquals("A05", byYear.get(0).getPhone().getModel());
+        assertEquals("B1", byYear.get(1).getPhone().getModel());
+    }
 }
