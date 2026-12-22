@@ -61,6 +61,14 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
         return uuid;
     }
 
+    /** Sets the UUID, used by Store to keep the UUID when a phone is updated. */
+    void setUuid(UUID uuid) {
+        if (uuid == null) {
+            throw new IllegalArgumentException("UUID must not be null");
+        }
+        this.uuid = uuid;
+    }
+
     /** Returns the brand. */
     public String getBrand() {
         return brand;
