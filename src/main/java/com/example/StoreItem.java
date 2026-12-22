@@ -27,6 +27,14 @@ public class StoreItem implements Comparable<StoreItem> {
         return phone;
     }
 
+    /** Sets the phone, throws IllegalArgumentException if it is null. */
+    public void setPhone(Phone phone) {
+        if (phone == null) {
+            throw new IllegalArgumentException("Phone must not be null");
+        }
+        this.phone = phone;
+    }
+
     /** Returns the quantity. */
     public int getQuantity() {
         return quantity;

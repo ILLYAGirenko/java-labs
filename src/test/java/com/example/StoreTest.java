@@ -196,4 +196,83 @@ class StoreTest {
 
         assertThrows(IllegalArgumentException.class, () -> store.findByUuid("abc"));
     }
+
+    /** Update must change the data and keep the UUID and the quantity. */
+    @Test
+    void testUpdate() {
+        Store store = createStore();
+        Phone old = store.getItems().get(0).getPhone();
+        UUID uuid = old.getUuid();
+        Phone changed = old.copy();
+        changed.setPrice(100.0);
+
+        boolean result = store.update(old, changed);
+
+        StoreItem item = store.getItems().get(0);
+        assertTrue(result);
+        assertEquals(3, store.getItems().size());
+        assertEquals(100.0, item.getPhone().getPrice());
+        assertEquals(uuid, item.getPhone().getUuid());
+        assertEquals(10, item.getQuantity());
+    }
+
+    /** Update of a phone that is not in the store must give false. */
+    @Test
+    void testUpdateNotFound() {
+        Store store = createStore();
+        Phone other = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
+
+        assertFalse(store.update(other, other.copy()));
+        assertEquals(3, store.getItems().size());
+    }
+
+    /** Update that makes a phone equal to another one must throw an exception. */
+    @Test
+    void testUpdateDuplicate() {
+        Store store = createStore();
+        store.addNewPhone(new BasicPhone("Samsung", "A15", 128, 180.0, Color.BLUE, 2024), 1);
+        Phone old = store.getItems().get(0).getPhone();
+        Phone changed = new BasicPhone("Samsung", "A15", 128, 180.0, Color.BLUE, 2024);
+
+        assertThrows(IllegalArgumentException.class, () -> store.update(old, changed));
+        assertEquals("A05", store.getItems().get(0).getPhone().getModel());
+    }
+
+    /** Null parameters must throw an exception. */
+    @Test
+    void testUpdateNull() {
+        Store store = createStore();
+
+        assertThrows(IllegalArgumentException.class, () -> store.update(null, null));
+    }
+
+    /** Delete must remove the phone from the store. */
+    @Test
+    void testDelete() {
+        Store store = createStore();
+        Phone phone = store.getItems().get(1).getPhone();
+
+        assertTrue(store.delete(phone));
+        assertEquals(2, store.getItems().size());
+        assertTrue(store.findByBrand("Apple").isEmpty());
+    }
+
+    /** Delete of a phone that is not in the store must give false. */
+    @Test
+    void testDeleteNotFound() {
+        Store store = createStore();
+        Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
+
+        assertFalse(store.delete(phone));
+        assertEquals(3, store.getItems().size());
+    }
+
+    /** Delete in an empty store must give false. */
+    @Test
+    void testDeleteEmpty() {
+        Store store = new Store("Test store");
+        Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
+
+        assertFalse(store.delete(phone));
+    }
 }
