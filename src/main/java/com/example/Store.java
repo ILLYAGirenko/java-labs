@@ -49,7 +49,7 @@ public class Store {
             throw new IllegalArgumentException("Phone must not be null");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be positive");
+            throw new InvalidFieldValueException("Quantity must be positive");
         }
         StoreItem item = findItem(ph);
         boolean isNew = item == null;

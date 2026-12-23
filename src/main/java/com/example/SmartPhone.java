@@ -44,7 +44,7 @@ public class SmartPhone extends Phone {
     /** Sets the operating system, throws IllegalArgumentException if it is empty. */
     public void setOs(String os) {
         if (os == null || os.isEmpty()) {
-            throw new IllegalArgumentException("OS must not be empty");
+            throw new InvalidFieldValueException("OS must not be empty");
         }
         this.os = os;
     }

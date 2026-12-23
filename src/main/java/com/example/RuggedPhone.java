@@ -46,7 +46,7 @@ public class RuggedPhone extends KeypadPhone {
     /** Sets the protection rating, throws IllegalArgumentException if it is empty. */
     public void setIpRating(String ipRating) {
         if (ipRating == null || ipRating.isEmpty()) {
-            throw new IllegalArgumentException("IP rating must not be empty");
+            throw new InvalidFieldValueException("IP rating must not be empty");
         }
         this.ipRating = ipRating;
     }

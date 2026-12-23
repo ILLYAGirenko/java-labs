@@ -43,7 +43,7 @@ public class StoreItem implements Comparable<StoreItem> {
     /** Sets the quantity, throws IllegalArgumentException if it is not positive. */
     public void setQuantity(int quantity) {
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be positive");
+            throw new InvalidFieldValueException("Quantity must be positive");
         }
         this.quantity = quantity;
     }

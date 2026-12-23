@@ -46,7 +46,7 @@ public class GamingPhone extends SmartPhone {
     /** Sets the refresh rate, throws IllegalArgumentException if it is not positive. */
     public void setRefreshRate(int refreshRate) {
         if (refreshRate <= 0) {
-            throw new IllegalArgumentException("Refresh rate must be positive");
+            throw new InvalidFieldValueException("Refresh rate must be positive");
         }
         this.refreshRate = refreshRate;
     }
