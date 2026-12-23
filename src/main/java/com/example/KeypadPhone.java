@@ -45,7 +45,7 @@ public class KeypadPhone extends Phone {
     /** Sets the number of buttons, throws IllegalArgumentException if it is not positive. */
     public void setButtonCount(int buttonCount) {
         if (buttonCount <= 0) {
-            throw new IllegalArgumentException("Button count must be positive");
+            throw new InvalidFieldValueException("Button count must be positive");
         }
         this.buttonCount = buttonCount;
     }

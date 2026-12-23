@@ -77,7 +77,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the brand, throws IllegalArgumentException if it is empty. */
     public void setBrand(String brand) {
         if (brand == null || brand.isEmpty()) {
-            throw new IllegalArgumentException("Brand must not be empty");
+            throw new InvalidFieldValueException("Brand must not be empty");
         }
         this.brand = brand;
     }
@@ -90,7 +90,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the model, throws IllegalArgumentException if it is empty. */
     public void setModel(String model) {
         if (model == null || model.isEmpty()) {
-            throw new IllegalArgumentException("Model must not be empty");
+            throw new InvalidFieldValueException("Model must not be empty");
         }
         this.model = model;
     }
@@ -103,7 +103,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the memory, throws IllegalArgumentException if it is not positive. */
     public void setMemory(int memory) {
         if (memory <= 0) {
-            throw new IllegalArgumentException("Memory must be positive");
+            throw new InvalidFieldValueException("Memory must be positive");
         }
         this.memory = memory;
     }
@@ -116,7 +116,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the price, throws IllegalArgumentException if it is not positive. */
     public void setPrice(double price) {
         if (price <= 0) {
-            throw new IllegalArgumentException("Price must be positive");
+            throw new InvalidFieldValueException("Price must be positive");
         }
         this.price = price;
     }
@@ -129,7 +129,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the color, throws IllegalArgumentException if it is null. */
     public void setColor(Color color) {
         if (color == null) {
-            throw new IllegalArgumentException("Color must not be null");
+            throw new InvalidFieldValueException("Color must not be null");
         }
         this.color = color;
     }
@@ -142,7 +142,7 @@ public abstract class Phone implements Comparable<Phone>, Identifiable {
     /** Sets the year, throws IllegalArgumentException if it is not between 2007 and 2030. */
     public void setYear(int year) {
         if (year < 2007 || year > 2030) {
-            throw new IllegalArgumentException("Year must be between 2007 and 2030");
+            throw new InvalidFieldValueException("Year must be between 2007 and 2030");
         }
         this.year = year;
     }

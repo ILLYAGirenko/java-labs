@@ -216,15 +216,16 @@ class StoreTest {
         assertEquals(10, item.getQuantity());
     }
 
-    /** Update of a phone that is not in the store must give false. */
+    /** Update of a phone that is not in the store must throw an exception. */
     @Test
     void testUpdateNotFound() {
         Store store = createStore();
         Phone other = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
 
-        assertFalse(store.update(other, other.copy()));
+        assertThrows(ObjectNotFoundException.class, () -> store.update(other, other.copy()));
         assertEquals(3, store.getItems().size());
     }
+
 
     /** Update that makes a phone equal to another one must throw an exception. */
     @Test
@@ -234,7 +235,7 @@ class StoreTest {
         Phone old = store.getItems().get(0).getPhone();
         Phone changed = new BasicPhone("Samsung", "A15", 128, 180.0, Color.BLUE, 2024);
 
-        assertThrows(IllegalArgumentException.class, () -> store.update(old, changed));
+        assertThrows(DuplicateObjectException.class, () -> store.update(old, changed));
         assertEquals("A05", store.getItems().get(0).getPhone().getModel());
     }
 
@@ -257,22 +258,22 @@ class StoreTest {
         assertTrue(store.findByBrand("Apple").isEmpty());
     }
 
-    /** Delete of a phone that is not in the store must give false. */
+    /** Delete of a phone that is not in the store must throw an exception. */
     @Test
     void testDeleteNotFound() {
         Store store = createStore();
         Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
 
-        assertFalse(store.delete(phone));
+        assertThrows(ObjectNotFoundException.class, () -> store.delete(phone));
         assertEquals(3, store.getItems().size());
     }
 
-    /** Delete in an empty store must give false. */
+    /** Delete in an empty store must throw an exception. */
     @Test
     void testDeleteEmpty() {
         Store store = new Store("Test store");
         Phone phone = new BasicPhone("Alpha", "Z1", 64, 10.0, Color.BLACK, 2021);
 
-        assertFalse(store.delete(phone));
+        assertThrows(ObjectNotFoundException.class, () -> store.delete(phone));
     }
 }

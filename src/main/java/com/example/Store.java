@@ -49,7 +49,7 @@ public class Store {
             throw new IllegalArgumentException("Phone must not be null");
         }
         if (quantity <= 0) {
-            throw new IllegalArgumentException("Quantity must be positive");
+            throw new InvalidFieldValueException("Quantity must be positive");
         }
         StoreItem item = findItem(ph);
         boolean isNew = item == null;
@@ -202,43 +202,45 @@ public class Store {
      *
      * @param existing phone that is in the store, must not be null
      * @param newPhone phone with the new data, must not be null
-     * @return true if the phone was updated, false if the existing phone was not found
-     * @throws IllegalArgumentException if a parameter is null or the store
-     *                                  already has another phone with the new data
+     * @return true if the phone was updated
+     * @throws IllegalArgumentException   if a parameter is null
+     * @throws ObjectNotFoundException    if the existing phone is not in the store
+     * @throws DuplicateObjectException   if the store already has another phone with the new data
      */
     public boolean update(Phone existing, Phone newPhone) {
         if (existing == null || newPhone == null) {
             throw new IllegalArgumentException("Phone must not be null");
         }
         StoreItem item = findItem(existing);
-        boolean found = item != null;
-        if (found) {
-            StoreItem other = findItem(newPhone);
-            if (other != null && other != item) {
-                throw new IllegalArgumentException("Phone with such data already exists");
-            }
-            newPhone.setUuid(item.getPhone().getUuid());
-            item.setPhone(newPhone);
+        if (item == null) {
+            throw new ObjectNotFoundException("Phone not found");
         }
-        return found;
+        StoreItem other = findItem(newPhone);
+        if (other != null && other != item) {
+            throw new DuplicateObjectException("Phone with such data already exists");
+        }
+        newPhone.setUuid(item.getPhone().getUuid());
+        item.setPhone(newPhone);
+        return true;
     }
 
     /**
      * Removes the item with the given phone from the store.
      *
      * @param existing phone to remove, must not be null
-     * @return true if the phone was removed, false if it was not found
+     * @return true if the phone was removed
      * @throws IllegalArgumentException if the phone is null
+     * @throws ObjectNotFoundException  if the phone is not in the store
      */
     public boolean delete(Phone existing) {
         if (existing == null) {
             throw new IllegalArgumentException("Phone must not be null");
         }
         StoreItem item = findItem(existing);
-        boolean found = item != null;
-        if (found) {
-            items.remove(item);
+        if (item == null) {
+            throw new ObjectNotFoundException("Phone not found");
         }
-        return found;
+        items.remove(item);
+        return true;
     }
 }

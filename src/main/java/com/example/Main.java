@@ -1,8 +1,8 @@
 package com.example;
 
 import java.util.ArrayList;
-import java.util.Scanner;
 import java.util.Comparator;
+import java.util.Scanner;
 
 /**
  * Console driver with a menu for working with the phone store.
@@ -49,7 +49,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 17");
+        System.out.println(" Practical work 18");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
@@ -172,6 +172,8 @@ public class Main {
             }
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
+        } catch (InvalidFieldValueException e) {
+            System.out.println("Error: " + e.getMessage());
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -336,15 +338,18 @@ public class Main {
             if (old != null) {
                 Phone changed = old.copy();
                 if (changeAttribute(changed)) {
-                    if (store.update(old, changed)) {
-                        System.out.println("Phone updated");
-                    } else {
-                        System.out.println("Phone not found");
-                    }
+                    store.update(old, changed);
+                    System.out.println("Phone updated");
                 }
             }
+        } catch (ObjectNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
+        } catch (DuplicateObjectException e) {
+            System.out.println("Error: " + e.getMessage());
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
+        } catch (InvalidFieldValueException e) {
+            System.out.println("Error: " + e.getMessage());
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
@@ -360,15 +365,14 @@ public class Main {
             if (phone != null) {
                 String answer = input("Delete " + phone.getBrand() + " " + phone.getModel() + "? (y/n): ");
                 if (answer.equalsIgnoreCase("y")) {
-                    if (store.delete(phone)) {
-                        System.out.println("Phone deleted");
-                    } else {
-                        System.out.println("Phone not found");
-                    }
+                    store.delete(phone);
+                    System.out.println("Phone deleted");
                 } else {
                     System.out.println("Deletion cancelled");
                 }
             }
+        } catch (ObjectNotFoundException e) {
+            System.out.println("Error: " + e.getMessage());
         } catch (NumberFormatException e) {
             System.out.println("Error: a number was expected");
         } catch (IllegalArgumentException e) {
