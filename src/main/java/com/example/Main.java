@@ -49,7 +49,7 @@ public class Main {
     private static void printHeader() {
         System.out.println("=================================");
         System.out.println(" Phone Manager");
-        System.out.println(" Practical work 17");
+        System.out.println(" Practical work 18");
         System.out.println(" Author: Illia Hyrenko");
         System.out.println("=================================");
     }
